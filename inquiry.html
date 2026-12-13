@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>お問い合わせ｜Compass産業保健</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f4f7f7;
+        --text: #1a2b2e;
+        --text-sub: #5a6d70;
+        --btn1-bg: #0f5f6b;
+        --btn1-bg-active: #0b4a54;
+        --btn1-text: #ffffff;
+        --btn1-sub: #cfe8ec;
+        --btn2-bg: #e8f3ee;
+        --btn2-border: #2e7d5b;
+        --btn2-bg-active: #d6eadf;
+        --btn2-text: #17452f;
+        --btn2-sub: #3f6b54;
+        --footer-text: #8a9a9d;
+        --focus: #f0a832;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12181a;
+          --surface: #1a2224;
+          --text: #eef4f4;
+          --text-sub: #a7b8ba;
+          --btn1-bg: #17707f;
+          --btn1-bg-active: #125b67;
+          --btn1-text: #ffffff;
+          --btn1-sub: #c3e2e7;
+          --btn2-bg: #1d2f27;
+          --btn2-border: #4caf83;
+          --btn2-bg-active: #274236;
+          --btn2-text: #d9f0e3;
+          --btn2-sub: #9fc9b1;
+          --footer-text: #6e7f82;
+          --focus: #f0b84a;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+          "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      .page {
+        max-width: 30rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 2rem;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header { text-align: center; }
+      h1 {
+        margin: 0;
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .brand {
+        margin: 0.5rem 0 0;
+        font-size: 0.8125rem;
+        color: var(--text-sub);
+        letter-spacing: 0.02em;
+      }
+      .lead {
+        margin: 1.75rem 0 0;
+        text-align: center;
+        font-size: 0.9375rem;
+        color: var(--text-sub);
+      }
+
+      .choices {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .choice {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        width: 100%;
+        min-height: 5.5rem;
+        padding: 1.125rem 1.25rem;
+        border-radius: 1rem;
+        text-decoration: none;
+        text-align: left;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.15s ease, transform 0.1s ease;
+      }
+      .choice:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      .choice:active { transform: scale(0.99); }
+
+      .choice__body { flex: 1 1 auto; min-width: 0; }
+      .choice__title {
+        display: block;
+        font-size: 1.125rem;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      .choice__sub {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+      .choice__arrow {
+        flex: 0 0 auto;
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+
+      .choice--contracted {
+        background: var(--btn1-bg);
+        color: var(--btn1-text);
+        box-shadow: 0 4px 14px rgba(15, 95, 107, 0.25);
+      }
+      .choice--contracted:active { background: var(--btn1-bg-active); }
+      .choice--contracted .choice__sub { color: var(--btn1-sub); }
+
+      .choice--new {
+        background: var(--btn2-bg);
+        color: var(--btn2-text);
+        border: 2px solid var(--btn2-border);
+      }
+      .choice--new:active { background: var(--btn2-bg-active); }
+      .choice--new .choice__sub { color: var(--btn2-sub); }
+
+      footer {
+        margin-top: auto;
+        padding-top: 3rem;
+        text-align: center;
+      }
+      footer p {
+        margin: 0;
+        font-size: 0.75rem;
+        color: var(--footer-text);
+        letter-spacing: 0.03em;
+      }
+
+      @media (min-width: 30rem) {
+        .page { padding-top: 3.5rem; }
+        h1 { font-size: 2rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>お問い合わせ</h1>
+        <p class="brand">Compass産業保健｜株式会社ポルトレイル</p>
+      </header>
+
+      <p class="lead">ご契約の状況に合わせてお選びください。</p>
+
+      <nav class="choices" aria-label="お問い合わせ先の選択">
+        <a class="choice choice--contracted" href="https://docs.google.com/forms/d/1KNEB4Yfe1XHG6hgxNBnyfopWA0wTokglN-z5PtXKDsI/viewform">
+          <span class="choice__body">
+            <span class="choice__title">ご契約中のお客様</span>
+            <span class="choice__sub">産業保健のご相談はこちら</span>
+          </span>
+          <svg class="choice__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <a class="choice choice--new" href="https://docs.google.com/forms/d/1yYXnfC1mXjCG4Ikdu_Pu_i_gPctbunCPv1VpkozR3Vo/viewform">
+          <span class="choice__body">
+            <span class="choice__title">まだご契約されていない方</span>
+            <span class="choice__sub">無料相談はこちら（初めてのご相談）</span>
+          </span>
+          <svg class="choice__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+
+      <footer>
+        <p>株式会社ポルトレイル</p>
+      </footer>
+    </div>
+  </body>
+</html>
