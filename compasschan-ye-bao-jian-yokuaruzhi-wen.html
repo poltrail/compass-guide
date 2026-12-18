@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>よくある質問（Compass産業保健）</title>
+    <meta name="description" content="Compass産業保健のよくある質問。サービス全般、料金・契約、申込・利用の流れ、ストレスチェック、ハラスメント相談窓口、守秘・個人情報についてのQ&Aです。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#f4f7f6;
+        --surface:#ffffff;
+        --surface-2:#eaf2f0;
+        --ink:#1c2b28;
+        --ink-2:#51635e;
+        --line:#d8e3df;
+        --teal:#0e6b5c;
+        --teal-deep:#0a4f44;
+        --teal-tint:#e3f0ec;
+        --amber:#b7791f;
+        --amber-tint:#faf0da;
+        --rose:#a63d57;
+        --rose-tint:#f7e6eb;
+        --blue:#2f5d8a;
+        --blue-tint:#e2ebf4;
+        --shadow:0 1px 2px rgba(16,42,36,.05),0 8px 24px rgba(16,42,36,.06);
+        --radius:18px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101715;
+          --surface:#182220;
+          --surface-2:#1e2b28;
+          --ink:#e8f0ed;
+          --ink-2:#a7bab3;
+          --line:#2c3d38;
+          --teal:#4cc2ab;
+          --teal-deep:#8ad8c6;
+          --teal-tint:#1d332e;
+          --amber:#e0aa4e;
+          --amber-tint:#33291a;
+          --rose:#e08aa1;
+          --rose-tint:#332027;
+          --blue:#8ab2d9;
+          --blue-tint:#1d2a38;
+          --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+        line-height:1.7;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.35;margin:0}
+      a{color:inherit}
+      .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+      /* ---------- Hero ---------- */
+      .hero{
+        background:linear-gradient(160deg,var(--teal-deep),var(--teal) 70%);
+        color:#fff;
+        padding:44px 0 40px;
+        position:relative;
+        overflow:hidden;
+      }
+      @media (prefers-color-scheme: dark){
+        .hero{background:linear-gradient(160deg,#0d352d,#12594b 70%)}
+      }
+      .hero .compass-ring{
+        position:absolute;right:-70px;top:-70px;width:280px;height:280px;opacity:.16;pointer-events:none;
+      }
+      .hero-inner{position:relative}
+      .hero .from{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:.8rem;font-weight:700;letter-spacing:.04em;
+        background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+        padding:6px 12px;border-radius:999px;margin-bottom:18px;
+      }
+      .hero .from .dot{width:8px;height:8px;border-radius:50%;background:#7ee2c8;flex:none}
+      .hero h1{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:900;letter-spacing:.02em}
+      .hero p.lead{margin:14px 0 0;font-size:1rem;color:rgba(255,255,255,.92);max-width:34em}
+
+      /* ---------- Category nav ---------- */
+      .catbar{
+        position:sticky;top:0;z-index:20;
+        background:color-mix(in srgb,var(--bg) 88%,transparent);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .catbar .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;padding-bottom:12px}
+      .catlink{
+        flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;
+        border:1.5px solid var(--line);background:var(--surface);color:var(--ink-2);
+        font-size:.88rem;font-weight:700;text-decoration:none;
+        transition:border-color .15s,color .15s;
+      }
+      .catlink:hover{border-color:var(--teal);color:var(--teal)}
+      .catlink:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+      /* ---------- Sections & FAQ ---------- */
+      main{padding:34px 0 8px}
+      section{margin-bottom:38px;scroll-margin-top:84px}
+      .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+      .sec-head .ic{
+        flex:none;width:40px;height:40px;border-radius:12px;
+        display:grid;place-items:center;
+      }
+      .sec-head .ic svg{width:22px;height:22px}
+      .ic.teal{background:var(--teal-tint);color:var(--teal)}
+      .ic.amber{background:var(--amber-tint);color:var(--amber)}
+      .ic.rose{background:var(--rose-tint);color:var(--rose)}
+      .ic.blue{background:var(--blue-tint);color:var(--blue)}
+      .sec-head h2{font-size:1.3rem;font-weight:900}
+      .sec-head .count{font-size:.8rem;color:var(--ink-2);font-weight:700}
+      .sec-desc{color:var(--ink-2);font-size:.92rem;margin:0 0 16px}
+
+      .faq{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);
+        overflow:hidden;
+      }
+      .faq details + details{border-top:1px solid var(--line)}
+      .faq summary{
+        display:flex;align-items:center;gap:12px;
+        min-height:56px;padding:14px 18px;
+        cursor:pointer;list-style:none;
+        font-weight:700;font-size:.98rem;line-height:1.55;
+        transition:background .15s;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary:hover{background:var(--surface-2)}
+      .faq summary:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}
+      .faq .q-badge{
+        flex:none;width:28px;height:28px;border-radius:9px;
+        background:var(--teal);color:#fff;
+        display:grid;place-items:center;
+        font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:.85rem;
+      }
+      @media (prefers-color-scheme: dark){
+        .faq .q-badge{color:#0b201b}
+      }
+      .faq summary .q-text{flex:1;min-width:0}
+      .faq summary .chev{
+        flex:none;width:20px;height:20px;color:var(--ink-2);
+        transition:transform .2s;
+      }
+      .faq details[open ] summary .chev{transform:rotate(180deg)}
+      .faq .answer{
+        padding:2px 18px 18px 58px;
+        font-size:.93rem;color:var(--ink-2);line-height:1.75;
+      }
+      .faq .answer p{margin:0}
+      .faq .answer p + p{margin-top:8px}
+      .faq .answer a{color:var(--teal);font-weight:700;text-decoration:none}
+      .faq .answer a:hover{text-decoration:underline}
+      @media (max-width:560px){
+        .faq .answer{padding-left:18px}
+      }
+
+      /* ---------- Contact cards ---------- */
+      .cards{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:38px}
+      @media (min-width:680px){.cards{grid-template-columns:1fr 1fr}}
+      .card{
+        display:flex;gap:14px;align-items:flex-start;
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:18px;text-decoration:none;box-shadow:var(--shadow);
+        transition:transform .15s,border-color .15s;
+        min-height:44px;
+      }
+      .card:hover{transform:translateY(-2px);border-color:var(--teal)}
+      .card:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+      .card .ic{
+        flex:none;width:48px;height:48px;border-radius:14px;
+        display:grid;place-items:center;
+      }
+      .card .ic svg{width:26px;height:26px}
+      .card .body{flex:1;min-width:0}
+      .card h3{font-size:1.02rem;font-weight:700;margin-bottom:4px}
+      .card p{margin:0;font-size:.88rem;color:var(--ink-2);line-height:1.6}
+      .card .arrow{
+        flex:none;align-self:center;color:var(--ink-2);
+        width:22px;height:22px;
+      }
+      .card:hover .arrow{color:var(--teal)}
+
+      /* ---------- LINE block ---------- */
+      .line-block{
+        display:flex;gap:24px;align-items:center;
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);
+        padding:24px;margin-bottom:38px;
+      }
+      .line-block .qr{
+        flex:none;background:#fff;border:1px solid var(--line);border-radius:14px;
+        padding:12px;line-height:0;
+      }
+      .line-block .qr img{width:168px;height:168px;display:block}
+      .line-block .txt{flex:1;min-width:0}
+      .line-block h2{font-size:1.2rem;font-weight:900;margin-bottom:6px}
+      .line-block p{margin:0;font-size:.92rem;color:var(--ink-2)}
+      .line-block .line-id{
+        display:inline-block;margin-top:10px;
+        font-weight:700;font-size:.9rem;color:var(--ink);
+        background:var(--surface-2);border-radius:8px;padding:4px 12px;
+      }
+      .line-block .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+      .btn-line{
+        display:inline-flex;align-items:center;gap:8px;min-height:48px;
+        background:#06c755;color:#fff;font-weight:700;font-size:.95rem;
+        padding:10px 20px;border-radius:999px;text-decoration:none;
+        transition:filter .15s;
+      }
+      .btn-line:hover{filter:brightness(1.07)}
+      .btn-line:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+      .btn-line svg{width:20px;height:20px;flex:none}
+      @media (max-width:560px){
+        .line-block{flex-direction:column;text-align:center;padding:24px 18px}
+        .line-block .actions{justify-content:center}
+      }
+
+      /* ---------- Footer ---------- */
+      footer{
+        border-top:1px solid var(--line);
+        padding:26px 0 40px;color:var(--ink-2);font-size:.85rem;
+      }
+      footer .brand{font-weight:700;color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif}
+      footer p{margin:4px 0}
+      footer a{color:var(--teal);font-weight:700;text-decoration:none}
+      footer a:hover{text-decoration:underline}
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .card,.faq summary .chev{transition:none}
+        .card:hover{transform:none}
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <svg class="compass-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" stroke="#fff" stroke-width="2"/>
+        <circle cx="100" cy="100" r="64" stroke="#fff" stroke-width="1.5"/>
+        <path d="M100 14 L112 88 L186 100 L112 112 L100 186 L88 112 L14 100 L88 88 Z" fill="#fff"/>
+      </svg>
+      <div class="wrap hero-inner">
+        <span class="from"><span class="dot"></span>Compass産業保健｜LINE公式アカウント</span>
+        <h1>よくある質問</h1>
+        <p class="lead">Compass産業保健について、よくいただくご質問をまとめました。気になる質問をタップすると回答が開きます。ここに載っていないことは、お気軽にお問い合わせください。</p>
+      </div>
+    </header>
+
+    <nav class="catbar" aria-label="カテゴリへ移動">
+      <div class="wrap">
+        <a class="catlink" href="#cat-service">サービス全般</a>
+        <a class="catlink" href="#cat-price">料金・契約</a>
+        <a class="catlink" href="#cat-flow">申込・利用の流れ</a>
+        <a class="catlink" href="#cat-stress">ストレスチェック</a>
+        <a class="catlink" href="#cat-harassment">ハラスメント相談窓口</a>
+        <a class="catlink" href="#cat-privacy">守秘・個人情報</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- サービス全般 -->
+      <section id="cat-service" aria-labelledby="h-service">
+        <div class="sec-head">
+          <span class="ic teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+          </span>
+          <h2 id="h-service">サービス全般</h2><span class="count">5件</span>
+        </div>
+        <p class="sec-desc">Compass産業保健がどんなサービスか、というご質問です。</p>
+        <div class="faq">
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">Compass産業保健とは、どんなサービスですか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>産業医などの専任担当者がいない中小企業向けの、会員制の産業保健サービスです。まず窓口の産業保健コンサルタントがご相談を受け、内容に応じて産業医・保健師・公認心理師／臨床心理士・理学療法士・産業ケアマネといった専門家へおつなぎします。</p>
+              <p>「何から始めればよいか分からない」という段階からご相談いただけます。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">産業医の選任義務がない会社でも利用できますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>はい、ご利用いただけます。選任義務がない規模の会社でも、従業員の健康管理やメンタルヘルス対応で困る場面は少なくありません。</p>
+              <p>義務の有無にかかわらず、自社の状況に合わせて無理なく産業保健体制を整えるお手伝いをいたします。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">従業員が少なくても利用できますか（何名からですか）</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>はい、従業員数にかかわらずご利用いただけます。基本料金は従業員200名まで一律の月額制ですので、少人数の会社でも始めやすい仕組みになっています。</p>
+              <p>まずは自社の状況をお聞かせください。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">どんな専門家に相談できますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>産業医のほか、保健師、公認心理師・臨床心理士（カウンセリング）、理学療法士（体のケア）、産業ケアマネ（介護と仕事の両立支援）など、分野の異なる専門家がいます。</p>
+              <p>ご相談内容を窓口でお聞きし、内容に合った専門家をご案内しますので、「誰に聞けばよいか分からない」という場合も、そのままご相談ください。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">相談できるのは経営者・人事担当だけですか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>経営者や人事・労務のご担当者からのご相談が中心ですが、現場の管理職の方からのご相談もお受けしています。</p>
+              <p>従業員ご本人からの相談については、ハラスメント相談窓口など別の仕組みもご用意していますので、状況に合わせてご案内します。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 料金・契約 -->
+      <section id="cat-price" aria-labelledby="h-price">
+        <div class="sec-head">
+          <span class="ic amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+          </span>
+          <h2 id="h-price">料金・契約</h2><span class="count">4件</span>
+        </div>
+        <p class="sec-desc">料金の仕組みや契約についてのご質問です。</p>
+        <div class="faq">
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">料金の仕組みを教えてください</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>月額の基本料金をお支払いいただく会員制です。基本料金は全額が「クレジット」として積み立てられ、専門家の面談など有料サービスをご利用の際に、その料金へ充当できます。</p>
+              <p>LINEなどでの一般的なご相談は、基本料金の範囲内で対応します。具体的な料金は<a href="https://poltrail.github.io/compass-guide/" target="_blank" rel="noopener">サービス・料金のご案内ページ</a>をご覧ください。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">契約期間は決まっていますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>年間契約が基本です。産業保健は一度きりの対応ではなく、続けることで少しずつ体制が根づいていくものと考えているためです。</p>
+              <p>契約内容の詳細は、お申込みの際にご案内します。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">途中で解約できますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>解約の条件は、ご契約内容に定めています。ご検討の段階でも構いませんので、気になる点は事前にお気軽にお問い合わせください。</p>
+              <p>ご事情が変わった場合も、まずは窓口までご相談いただければと思います。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">支払い方法は何がありますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>お支払いは請求書払いのみです。クレジットカード払いには対応していません。請求書は電子交付が原則です。</p>
+              <p>紙での送付をご希望の場合は、1回あたり手数料がかかります。詳しくはお申込み時にご案内します。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 申込・利用の流れ -->
+      <section id="cat-flow" aria-labelledby="h-flow">
+        <div class="sec-head">
+          <span class="ic blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="19" cy="12" r="2"/></svg>
+          </span>
+          <h2 id="h-flow">申込・利用の流れ</h2><span class="count">4件</span>
+        </div>
+        <p class="sec-desc">お申込みから実際のご利用までの流れについてのご質問です。</p>
+        <div class="faq">
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">申込から利用開始まで、どのくらいかかりますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>お申込みから、最短1週間ほどでご利用を開始できます。まずは無料相談で状況をお聞きし、進め方をご案内します。</p>
+              <p>お急ぎの場合は、その旨をお知らせください。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">相談はどうやって専門家につながりますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>まず窓口の産業保健コンサルタントにご相談いただき、一緒に困りごとを整理します。そのうえで、内容に合った専門家との面談を設定します。</p>
+              <p>専門家選びや日程調整は窓口が担いますので、ご自身で専門家を探していただく必要はありません。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">対応時間（営業時間）を教えてください</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>営業時間は9時〜18時です。営業日は、祝日と事前にご案内する休業日を除く日となります。</p>
+              <p>営業時間外にいただいたご連絡には、翌営業日以降に順次対応いたします。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">オンラインだけで利用できますか（訪問はありますか）</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>専門家の面談はオンラインが基本ですので、場所を問わずご利用いただけます。</p>
+              <p>一部のサービス（フィジカルケアなど）では訪問対応も可能ですので、ご希望の場合はご相談ください。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ストレスチェック -->
+      <section id="cat-stress" aria-labelledby="h-stress">
+        <div class="sec-head">
+          <span class="ic teal" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg>
+          </span>
+          <h2 id="h-stress">ストレスチェック</h2><span class="count">3件</span>
+        </div>
+        <p class="sec-desc">ストレスチェックの実施についてのご質問です。</p>
+        <div class="faq">
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">ストレスチェックだけの利用もできますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>はい、ストレスチェック単体でもご利用いただけます。システムだけのご利用のほか、実施者をつける進め方や、実施前後の伴走サポートも選べます。</p>
+              <p>詳しくは<a href="https://poltrail.github.io/compass-guide/" target="_blank" rel="noopener">サービス・料金のご案内ページ</a>をご覧ください。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">50名未満でも実施できますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>はい、実施できます。従業員50名未満の事業場では、ストレスチェックの実施は努力義務とされていますが、任意で実施することが可能です。</p>
+              <p>小規模な職場でも、従業員の状態の把握や職場環境の改善にお役立ていただけます。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">結果は会社にどこまで共有されますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>個人の結果は、本人の同意なしに会社へ開示することはありません。会社には、部署単位などでまとめた集団分析の結果を共有し、職場環境の改善に活用いただきます。</p>
+              <p>誰がどのように答えたかが会社に分かる形にはなりませんので、従業員の方も安心して受検いただけます。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ハラスメント相談窓口 -->
+      <section id="cat-harassment" aria-labelledby="h-harassment">
+        <div class="sec-head">
+          <span class="ic rose" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4.5"/></svg>
+          </span>
+          <h2 id="h-harassment">ハラスメント相談窓口</h2><span class="count">3件</span>
+        </div>
+        <p class="sec-desc">社外の相談窓口についてのご質問です。</p>
+        <div class="faq">
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">ハラスメント相談窓口とは何ですか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>従業員の方が、社内の人には相談しにくいハラスメントの悩みを、社外の相談員に相談できる窓口です。</p>
+              <p>会社から独立した外部の窓口があることで、早い段階で声を上げやすい環境づくりにつながります。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">相談したことは会社に知られますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>相談内容が、そのまま会社へ伝わることはありません。会社への共有は、相談した方が相談員からの回答を開封し、撤回することなく2営業日が経過してから行われます。</p>
+              <p>回答を開封しない限り、共有されることはありません。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">従業員でなくても（応募者など）相談できますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>はい、選考中の応募者の方も対象に含めることができます。採用選考の場面でのハラスメントも課題になっているため、従業員以外の方からの相談にも対応できる仕組みにしています。</p>
+              <p>対象範囲の設定については、導入時にご相談ください。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- 守秘・個人情報 -->
+      <section id="cat-privacy" aria-labelledby="h-privacy">
+        <div class="sec-head">
+          <span class="ic blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.2" r="1.4"/></svg>
+          </span>
+          <h2 id="h-privacy">守秘・個人情報</h2><span class="count">2件</span>
+        </div>
+        <p class="sec-desc">相談内容の取り扱いと、個人情報の管理についてのご質問です。</p>
+        <div class="faq">
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">相談内容が会社に伝わることはありますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>専門家へのご相談内容を、相談した方の同意なく会社へ伝えることはありません。会社へ共有する場合も、あらかじめ定めた手続きに沿って、必要な範囲に限って行います。</p>
+              <p>安心してご相談ください。</p>
+            </div>
+          </details>
+          <details>
+            <summary><span class="q-badge" aria-hidden="true">Q</span><span class="q-text">個人情報はどのように管理していますか</span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div class="answer">
+              <p>お預かりした個人情報は、当社の個人情報保護方針に基づいて適切に管理しています。</p>
+              <p>詳しくは<a href="https://poltrail.jp/privacy" target="_blank" rel="noopener">個人情報保護方針</a>のページをご覧ください。</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- お問い合わせ導線 -->
+      <section aria-labelledby="h-contact">
+        <div class="sec-head"><h2 id="h-contact">解決しないときは</h2></div>
+        <p class="sec-desc">ここに載っていないご質問や、「うちの場合はどうなる？」というご相談は、こちらからお気軽にどうぞ。</p>
+        <div class="cards">
+          <a class="card" href="https://poltrail.github.io/compass-guide/inquiry.html" target="_blank" rel="noopener">
+            <span class="ic teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
+            </span>
+            <span class="body">
+              <h3>お問い合わせ・無料相談</h3>
+              <p>産業保健の始め方、ストレスチェック、ハラスメント対策など、お困りごとをお聞かせください。内容に合わせてご案内します。</p>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="card" href="https://poltrail.github.io/compass-guide/" target="_blank" rel="noopener">
+            <span class="ic amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+            </span>
+            <span class="body">
+              <h3>Compass　サービス・料金のご案内</h3>
+              <p>Compass産業保健、ストレスチェック、ハラスメント相談窓口のサービス内容と料金をまとめた総合案内ページです。</p>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- LINE友だち追加 -->
+      <div class="line-block">
+        <div class="qr">
+          <img src="data:image/png;base64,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" width="1036" height="1036" alt="Compass産業保健 LINE公式アカウントの友だち追加QRコード" />
+        </div>
+        <div class="txt">
+          <h2>LINEで友だち追加</h2>
+          <p>QRコードをスマホのカメラで読み取ると、Compass産業保健のLINE公式アカウントを追加できます。お役立ち資料の新着や制度改正のお知らせをお届けします。パソコンで見ている方は、LINEアプリのID検索でも追加できます。</p>
+          <span class="line-id">LINE ID：@276libav</span>
+          <div class="actions">
+            <a class="btn-line" href="https://lin.ee/SmCYiP9" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11.1c0 4 4 7.4 9.4 7.9.4 0 .9.1 1 .5l.5 2.4c.1.4.5.5.8.2l3.5-3.1c2.3-1.4 3.8-3.8 3.8-6.9C21 6.6 17.5 3 12 3z"/></svg>
+              友だち追加する
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="brand">Compass産業保健｜株式会社ポルトレイル</p>
+        <p>中小企業向けストレスチェックシステム「Compass」と産業保健支援サービスを提供しています。</p>
+        <p>公式サイト：<a href="https://poltrail.jp/" target="_blank" rel="noopener">poltrail.jp</a>　／　一般のお問い合わせ：info@poltrail.jp</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
