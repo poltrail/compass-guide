@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>こんな場面はどうする？ 産業保健クイズ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"] { min-height: 2.75rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+      * { box-sizing: border-box; }
+      :root{
+        --bg:#EDF2EF;
+        --bg-soft:#E2EBE6;
+        --card:#FFFFFF;
+        --card-2:#F6F8F7;
+        --ink:#17251F;
+        --muted:#5C6D66;
+        --line:#D6DFDA;
+        --teal:#0E6B5E;
+        --teal-dark:#084F45;
+        --teal-soft:#DDEEE8;
+        --teal-mid:#BFE0D5;
+        --amber:#9A6700;
+        --amber-bg:#FFF3D6;
+        --green:#067647;
+        --green-bg:#E6F4EA;
+        --red:#B42318;
+        --red-bg:#FDECEA;
+        --navy:#1E3A34;
+        --shadow:0 10px 30px rgba(14,60,50,.08), 0 2px 8px rgba(14,60,50,.06);
+        --radius:20px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0E1512;
+          --bg-soft:#16201B;
+          --card:#1A2420;
+          --card-2:#202B26;
+          --ink:#E8EFEA;
+          --muted:#9FB0A7;
+          --line:#2E3D36;
+          --teal:#3EC6AE;
+          --teal-dark:#7EDDCB;
+          --teal-soft:#14332C;
+          --teal-mid:#1E4A3F;
+          --amber:#F2C14E;
+          --amber-bg:#332A12;
+          --green:#4ADE80;
+          --green-bg:#123524;
+          --red:#FF8A7A;
+          --red-bg:#3A1E1A;
+          --navy:#E8EFEA;
+          --shadow:0 10px 30px rgba(0,0,0,.35);
+        }
+      }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Noto Sans JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", sans-serif;
+        line-height:1.75;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{ color:var(--teal); }
+      .wrap{ max-width:780px; margin:0 auto; padding:0 18px 56px; }
+
+      /* ---------- Hero ---------- */
+      .hero{
+        padding:34px 0 8px;
+      }
+      .hero-badge{
+        display:inline-flex; align-items:center; gap:8px;
+        background:var(--teal); color:#fff;
+        font-size:12.5px; font-weight:700; letter-spacing:.06em;
+        padding:6px 12px; border-radius:999px;
+      }
+      .hero-badge i{ width:7px; height:7px; background:#A7F3D0; border-radius:50%; display:block; }
+      @media (prefers-color-scheme: dark){ .hero-badge{ color:#0B1713; } .hero-badge i{ background:#084F45; } }
+      h1{
+        font-family:"Noto Serif JP", serif;
+        font-size:clamp(30px, 7.2vw, 46px);
+        line-height:1.25; font-weight:900;
+        margin:16px 0 6px; letter-spacing:.01em;
+      }
+      h1 .accent{ color:var(--teal); }
+      .hero-lead{
+        font-size:16.5px; color:var(--muted); margin:0; max-width:34em;
+      }
+      .hero-lead strong{ color:var(--ink); }
+      .hero-meta{
+        display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;
+      }
+      .hero-meta span{
+        background:var(--card); border:1px solid var(--line);
+        border-radius:999px; padding:7px 13px;
+        font-size:13px; font-weight:700;
+      }
+      .hero-meta span b{ color:var(--teal); font-size:15px; }
+
+      .howto{
+        display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;
+        margin:22px 0 6px;
+      }
+      .howto div{
+        background:var(--card); border:1px solid var(--line); border-radius:16px;
+        padding:14px 14px 12px;
+      }
+      .howto b{ display:flex; align-items:center; gap:8px; font-size:13.5px; }
+      .howto b em{
+        font-style:normal; width:26px; height:26px; flex:0 0 26px;
+        display:grid; place-items:center; border-radius:50%;
+        background:var(--teal-soft); color:var(--teal-dark); font-size:13px; font-weight:900;
+      }
+      .howto p{ margin:6px 0 0; font-size:13px; color:var(--muted); line-height:1.6; }
+      @media (max-width:560px){ .howto{ grid-template-columns:1fr; } }
+
+      .cta-row{ display:flex; flex-wrap:wrap; gap:10px; margin:20px 0 8px; }
+      .btn{
+        appearance:none; border:0; cursor:pointer;
+        font-family:inherit; font-weight:800; font-size:15.5px;
+        border-radius:999px; padding:13px 22px; min-height:52px;
+        display:inline-flex; align-items:center; justify-content:center; gap:8px;
+        transition:transform .12s ease, opacity .12s ease, background .12s ease;
+        text-decoration:none;
+      }
+      .btn:active{ transform:scale(.98); }
+      .btn-primary{ background:var(--teal); color:#fff; box-shadow:0 8px 20px rgba(14,107,94,.28); }
+      @media (prefers-color-scheme: dark){ .btn-primary{ color:#0B1713; } }
+      .btn-secondary{ background:var(--card); color:var(--ink); border:1.5px solid var(--line); }
+      .btn-ghost{ background:transparent; color:var(--teal); border:1.5px solid var(--teal-mid); }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; box-shadow:none; }
+      .btn:focus-visible, .choice:focus-visible, .scene-row:focus-visible{ outline:3px solid var(--teal); outline-offset:2px; }
+
+      /* ---------- Scene list ---------- */
+      .section-label{
+        font-size:13px; font-weight:900; letter-spacing:.08em; color:var(--teal);
+        margin:30px 0 4px;
+      }
+      .section-title{ font-size:20px; font-weight:900; margin:0 0 6px; }
+      .section-sub{ font-size:14px; color:var(--muted); margin:0 0 14px; }
+      .scene-list{ display:flex; flex-direction:column; gap:10px; }
+      .scene-row{
+        width:100%; text-align:left; cursor:pointer; font-family:inherit;
+        background:var(--card); border:1px solid var(--line); border-radius:18px;
+        padding:16px 18px; display:flex; gap:14px; align-items:flex-start;
+        color:var(--ink);
+      }
+      .scene-row:hover{ border-color:var(--teal-mid); }
+      .scene-num{
+        flex:0 0 44px; width:44px; height:44px; border-radius:14px;
+        background:var(--teal-soft); color:var(--teal-dark);
+        display:grid; place-items:center; font-weight:900; font-size:17px;
+      }
+      .scene-row-main{ flex:1; min-width:0; }
+      .scene-row-quote{ font-weight:800; font-size:16px; line-height:1.5; margin:1px 0 3px; }
+      .scene-row-desc{ font-size:13px; color:var(--muted); line-height:1.6; margin:0; }
+      .chip{
+        display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.03em;
+        padding:2px 9px; border-radius:999px; background:var(--card-2); border:1px solid var(--line); color:var(--muted);
+        margin-right:6px; vertical-align:1px; white-space:nowrap;
+      }
+      .chip.cat{ background:var(--teal-soft); border-color:transparent; color:var(--teal-dark); }
+      .scene-status{ flex:0 0 auto; font-size:12px; font-weight:800; padding-top:4px; color:var(--muted); white-space:nowrap; }
+      .scene-status.done-ok{ color:var(--green); }
+      .scene-status.done-ng{ color:var(--red); }
+
+      .note-box{
+        margin-top:26px; background:var(--card-2); border:1px solid var(--line);
+        border-radius:16px; padding:16px 18px; font-size:13.5px; color:var(--muted); line-height:1.75;
+      }
+      .note-box b{ color:var(--ink); }
+
+      /* ---------- Quiz ---------- */
+      .hidden{ display:none !important; }
+      .quiz-top{
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+        padding-top:26px;
+      }
+      .quiz-top .qcount{ font-weight:900; font-size:15px; }
+      .quiz-top .qcount small{ color:var(--muted); font-weight:700; }
+      .text-btn{
+        background:none; border:0; cursor:pointer; font-family:inherit;
+        color:var(--muted); font-weight:700; font-size:14px; padding:10px 6px; min-height:44px;
+      }
+      .progress-track{ height:8px; background:var(--bg-soft); border-radius:99px; overflow:hidden; margin:10px 0 20px; border:1px solid var(--line); }
+      .progress-fill{ height:100%; background:var(--teal); border-radius:99px; transition:width .35s ease; width:0%; }
+
+      .quiz-card{
+        background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); overflow:hidden;
+      }
+      .scene-panel{
+        background:var(--navy); color:#fff; padding:24px 22px 20px;
+      }
+      @media (prefers-color-scheme: dark){ .scene-panel{ background:#0A2E28; } }
+      .scene-panel .chips{ margin-bottom:12px; }
+      .scene-panel .chip{ background:rgba(255,255,255,.14); border-color:transparent; color:#D9EDE6; }
+      .scene-panel .chip.cat{ background:#fff; color:#0A4F45; }
+      .scene-quote{
+        font-family:"Noto Serif JP", serif; font-weight:900;
+        font-size:clamp(21px, 5.4vw, 27px); line-height:1.5; margin:0;
+      }
+      .scene-context{
+        padding:18px 22px 4px; font-size:15px; color:var(--muted); line-height:1.8;
+      }
+      .scene-context b{ color:var(--ink); }
+      .question{
+        padding:6px 22px 0; font-size:17.5px; font-weight:900; line-height:1.6;
+      }
+      .question small{ display:block; font-size:13px; font-weight:500; color:var(--muted); margin-top:4px; }
+      .choices{ padding:16px 16px 18px; display:flex; flex-direction:column; gap:10px; }
+      .choice{
+        width:100%; text-align:left; cursor:pointer; font-family:inherit;
+        display:flex; gap:12px; align-items:flex-start;
+        background:var(--card-2); border:1.5px solid var(--line); border-radius:16px;
+        padding:15px 16px; font-size:15px; line-height:1.65; color:var(--ink);
+        min-height:56px;
+      }
+      .choice:hover:not(:disabled){ border-color:var(--teal); }
+      .choice:disabled{ cursor:default; opacity:1; }
+      .choice .letter{
+        flex:0 0 30px; width:30px; height:30px; border-radius:50%;
+        background:var(--card); border:1.5px solid var(--line);
+        display:grid; place-items:center; font-weight:900; font-size:14px; margin-top:1px;
+      }
+      .choice.selected{ border-color:var(--teal); background:var(--teal-soft); }
+      .choice.correct{ border-color:var(--green); background:var(--green-bg); }
+      .choice.correct .letter{ background:var(--green); border-color:var(--green); color:#fff; }
+      .choice.wrong{ border-color:var(--red); background:var(--red-bg); }
+      .choice.wrong .letter{ background:var(--red); border-color:var(--red); color:#fff; }
+      .choice .mark{ margin-left:auto; flex:0 0 auto; font-weight:900; font-size:15px; padding-top:3px; }
+      .choice.correct .mark{ color:var(--green); }
+      .choice.wrong .mark{ color:var(--red); }
+
+      .feedback{ margin:0 16px 18px; border-radius:16px; padding:18px; display:none; }
+      .feedback.show{ display:block; }
+      .feedback.ok{ background:var(--green-bg); border:1px solid var(--green); }
+      .feedback.ng{ background:var(--red-bg); border:1px solid var(--red); }
+      .feedback-head{ display:flex; align-items:center; gap:10px; font-weight:900; font-size:17px; margin-bottom:6px; }
+      .feedback-head .badge{
+        width:32px; height:32px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:16px; flex:0 0 32px;
+      }
+      .feedback.ok .badge{ background:var(--green); }
+      .feedback.ng .badge{ background:var(--red); }
+      .feedback p{ margin:0 0 12px; font-size:14.5px; line-height:1.8; }
+      .explain-grid{ display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+      .explain-item{
+        background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px 15px;
+      }
+      .explain-item h4{ margin:0 0 4px; font-size:13px; font-weight:900; letter-spacing:.04em; display:flex; align-items:center; gap:7px; }
+      .explain-item h4 .dot{ width:8px; height:8px; border-radius:50%; flex:0 0 8px; }
+      .explain-item p{ margin:0; font-size:14px; line-height:1.75; color:var(--ink); }
+      .explain-item.avoid h4{ color:var(--red); } .explain-item.avoid .dot{ background:var(--red); }
+      .explain-item.why h4{ color:var(--teal); } .explain-item.why .dot{ background:var(--teal); }
+      .explain-item.expert h4{ color:var(--amber); } .explain-item.expert .dot{ background:var(--amber); }
+      .feedback .source{ margin-top:12px; font-size:12px; color:var(--muted); }
+      .quiz-nav{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+      .quiz-nav .btn{ flex:1; }
+      .quiz-nav .btn-secondary{ flex:0 1 auto; }
+
+      /* ---------- Result ---------- */
+      .result-card{
+        background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+        box-shadow:var(--shadow); padding:28px 22px; text-align:center; margin-top:26px;
+      }
+      .score-ring{
+        width:132px; height:132px; margin:6px auto 14px; border-radius:50%;
+        display:grid; place-items:center; position:relative;
+        background:conic-gradient(var(--teal) calc(var(--pct) * 1%), var(--bg-soft) 0);
+      }
+      .score-ring::before{
+        content:""; position:absolute; inset:10px; border-radius:50%; background:var(--card);
+      }
+      .score-num{ position:relative; font-size:34px; font-weight:900; line-height:1.1; }
+      .score-num small{ display:block; font-size:12.5px; color:var(--muted); font-weight:700; letter-spacing:.05em; }
+      .result-msg{ font-size:19px; font-weight:900; margin:4px 0 6px; }
+      .result-sub{ font-size:14.5px; color:var(--muted); margin:0 auto; max-width:32em; }
+      .cat-breakdown{ text-align:left; margin:24px auto 0; max-width:520px; display:flex; flex-direction:column; gap:12px; }
+      .cat-row{ display:grid; grid-template-columns:118px 1fr 44px; gap:10px; align-items:center; font-size:13.5px; }
+      .cat-row .cat-name{ font-weight:800; }
+      .cat-row .cat-track{ height:9px; background:var(--bg-soft); border:1px solid var(--line); border-radius:99px; overflow:hidden; }
+      .cat-row .cat-fill{ height:100%; background:var(--teal); }
+      .cat-row .cat-score{ text-align:right; font-weight:800; color:var(--muted); }
+      .review-list{ text-align:left; margin:26px auto 0; max-width:620px; display:flex; flex-direction:column; gap:10px; }
+      .review-item{ border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card-2); }
+      .review-item .r-head{ display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+      .review-item .r-q{ font-weight:800; font-size:14.5px; line-height:1.6; }
+      .review-item .r-tag{ flex:0 0 auto; font-size:12px; font-weight:900; padding:3px 10px; border-radius:999px; }
+      .r-tag.ok{ background:var(--green-bg); color:var(--green); border:1px solid var(--green); }
+      .r-tag.ng{ background:var(--red-bg); color:var(--red); border:1px solid var(--red); }
+      .review-item .r-a{ font-size:13.5px; color:var(--muted); margin:6px 0 0; line-height:1.7; }
+      .review-item .r-a b{ color:var(--ink); }
+      .result-actions{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:26px; }
+
+      footer{
+        margin-top:40px; padding-top:18px; border-top:1px solid var(--line);
+        font-size:12.5px; color:var(--muted); line-height:1.8;
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{ scroll-behavior:auto; }
+        .btn, .progress-fill{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ============ HOME ============ -->
+      <div id="view-home">
+        <header class="hero">
+          <span class="hero-badge"><i></i>産業保健クイズ ・ デモ版 全5問</span>
+          <h1>こんな場面は<br />どうする<span class="accent">？</span></h1>
+          <p class="hero-lead">中小企業の現場で起きる「従業員の健康」をめぐる場面を1つずつ取り上げます。選択肢から <strong>まず確認・対応すること</strong> を選んでください。答えた直後に、理由と注意点が分かります。</p>
+          <p style="margin:14px 0 0;font-size:14px;line-height:1.8;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;">このクイズは想定事例をもとに、経営者・管理職が産業保健の場面でまず確認したい対応を学ぶものです。実際の対応は、本人の状態や職場の状況、就業規則等によって異なります。</p>
+          <div class="hero-meta">
+            <span>全 <b>5</b> 問</span>
+            <span>1問 約 <b>1</b> 分</span>
+            <span>カテゴリ <b>4</b> 種</span>
+          </div>
+        </header>
+
+        <div class="howto" aria-label="進め方">
+          <div><b><em>1</em>場面を読む</b><p>従業員や社長から、実際にありそうな言葉が届きます。</p></div>
+          <div><b><em>2</em>まずの一手を選ぶ</b><p>4つの選択肢から、最初に確認・対応することを1つ選びます。</p></div>
+          <div><b><em>3</em>解説で確かめる</b><p>なぜそれが先か、避けたい対応、専門家につなぐ目安を確認します。</p></div>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" id="btn-start-all" type="button">5問まとめて挑戦する →</button>
+          <button class="btn btn-ghost" id="btn-start-random" type="button">ランダムで挑戦する</button>
+        </div>
+
+        <h2 class="section-label">SCENES</h2>
+        <h3 class="section-title">場面を選んで解くこともできます</h3>
+        <p class="section-sub">気になる場面から1問だけ解くこともできます。解いた問題には結果が表示されます。</p>
+        <div class="scene-list" id="scene-list"></div>
+
+        <div class="note-box">
+          <b>このクイズについて：</b>すべて想定事例です。解説は「唯一の正解」ではなく、現場で <b>まず確認したい対応</b> の考え方を示したものです。実際の対応は、就業規則や社内の決め方、専門家の意見を踏まえて会社として判断してください。病名や状態を管理職が判断するものではありません。
+        </div>
+      </div>
+
+      <!-- ============ QUIZ ============ -->
+      <div id="view-quiz" class="hidden">
+        <div class="quiz-top">
+          <div class="qcount"><span id="q-current">1</span> <small>/ <span id="q-total">5</span> 問目</small></div>
+          <button class="text-btn" id="btn-quit" type="button">一覧に戻る</button>
+        </div>
+        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+
+        <article class="quiz-card">
+          <div class="scene-panel">
+            <div class="chips" id="q-chips"></div>
+            <p class="scene-quote" id="q-quote"></p>
+          </div>
+          <div class="scene-context" id="q-context"></div>
+          <h2 class="question" id="q-question"></h2>
+          <div class="choices" id="q-choices" role="group" aria-label="選択肢"></div>
+          <div class="feedback" id="q-feedback" aria-live="polite"></div>
+        </article>
+
+        <div class="quiz-nav">
+          <button class="btn btn-secondary" id="btn-prev-list" type="button">← 一覧へ</button>
+          <button class="btn btn-primary" id="btn-next" type="button" disabled>答えを選んでください</button>
+        </div>
+      </div>
+
+      <!-- ============ RESULT ============ -->
+      <div id="view-result" class="hidden">
+        <div class="result-card">
+          <div class="score-ring" id="score-ring" style="--pct:0">
+            <div class="score-num"><span id="score-num">0 / 5</span><small>SCORE</small></div>
+          </div>
+          <p class="result-msg" id="result-msg"></p>
+          <p class="result-sub" id="result-sub"></p>
+
+          <div class="cat-breakdown" id="cat-breakdown"></div>
+          <div class="review-list" id="review-list"></div>
+
+          <div class="result-actions">
+            <button class="btn btn-primary" id="btn-retry-wrong" type="button">間違えた問題だけ解き直す</button>
+            <button class="btn btn-secondary" id="btn-retry-all" type="button">最初からもう一度</button>
+            <button class="btn btn-ghost" id="btn-to-home" type="button">場面一覧へ</button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>出典の考え方：各問は想定事例（M001／M003／M004／M009／M023）をもとに作成したデモです。個人の健康情報は本人のものであり、会社が扱う範囲には限りがあります。緊急で差し迫った危険がある場合や、その疑いがある場合は、通常の相談の流れを待たず、安全の確保と緊急対応を優先してください。</p>
+      </footer>
+    </div>
+
+    <script>
+      var QUESTIONS = [
+        {
+          id: "M001",
+          cat: "不調の初動",
+          quote: "「明日から会社に行けません」",
+          context: "従業員30名の店舗。社長がシフトも人事も兼ねています。朝、出勤前に従業員本人から電話があり、理由はまだ聞いていません。本人とは今、電話がつながっている状態です。",
+          question: "この電話で、まず確認・対応することは？",
+          choices: [
+            "休む理由を詳しく聞き、診断書をすぐ提出するよう伝える",
+            "本人が話せる状態かと差し迫った危険がないかを確認し、無理に事情を聞かず、連絡の取り方と次の連絡の目安を決める",
+            "明日からのシフトを埋めるため、同僚に事情を共有して代わりを探す",
+            "本人が落ち着くまで待ち、会社からは連絡しない"
+          ],
+          answer: 1,
+          why: "最初に必要なのは理由の詮索ではなく、安全の確認です。本人が連絡できる状態か、差し迫った危険はないか、必要な配慮や相談先があるかを確認します。本人が話したくない事情を無理に聞く必要はありません。連絡の取り方と次の連絡の目安を決めておくと、本人も会社も見通しを持てます。",
+          avoid: "理由を詳しく聞き出すこと、事情を同僚へ広く共有すること、そして連絡を絶って放置することです。勤怠管理に必要な情報の確認自体は行いますが、本人が話したくない病状や事情を無理に聞き出すことは避けます。シフト調整は「体調不良のため休む」など必要な事実だけで行い、本人の健康情報を同僚へ広く共有しません。",
+          expert: "自傷のおそれや意識の異常など、生命・身体に差し迫った危険がある場合や、その疑いがある場合は、通常の相談窓口の対応を待たず、安全確保と緊急対応（必要に応じて119番通報など）を優先します。欠勤が続くときは、管理職だけで抱え込まず、産業医など専門家につなぐ先を普段から決めておくことが大切です。"
+        },
+        {
+          id: "M003",
+          cat: "不調の初動",
+          quote: "「夜、眠れないんです。でも、仕事はできます」",
+          context: "配送ドライバーとして働く従業員からの相談です。本人は「大丈夫、できます」と言っています。最近は残業が続いていました。",
+          question: "まず確認・対応することは？",
+          choices: [
+            "本人ができると言っているので、そのまま通常勤務を続けてもらう",
+            "病名を確認し、管理職が働けるかどうかを判断する",
+            "睡眠や眠気、残業の状況を確認し、安全な運転に支障がないかを確認する。必要に応じて運転業務を一時的に外すなど、業務や勤務時間を調整する",
+            "すぐに休職を勧め、診断書が出るまで出勤を止める"
+          ],
+          answer: 2,
+          why: "確認したいのは本人の頑張りではなく、安全に業務を行える状態かどうかです。睡眠時間や日中の眠気、集中力、残業の状況などを確認します。安全な運転に支障がある、またはそのおそれがある場合は、運転を見合わせるなど安全確保を優先します。",
+          avoid: "病名を無理に聞き出したり、管理職が医学的な判断をしたりすることです。逆に、本人の言葉をそのまま受け取って何も変えないことも避けたい対応です。医師の判断や業務調整の検討を飛ばして、いきなり休職を迫ることも避けたい対応です。",
+          expert: "医学的な判断は管理職の役割ではありません。一方で、安全上の理由から運転を見合わせるかどうかを判断するのは会社の役割です。必要に応じて産業医などの専門家の意見を聞きながら、安全に働けるよう業務上の対応を判断します。不眠が続くようなら、医療機関への相談も本人へ案内します。"
+        },
+        {
+          id: "M004",
+          cat: "休職・復職",
+          quote: "「診断書を持ってきました。明日からどうすればいいですか？」",
+          context: "従業員が診断書を持参しました。診断書には病名と「2週間の自宅療養を要する」と書かれています。本人は不安そうで、上司は今日中に勤務の扱いを決めたいと思っています。",
+          question: "まず対応として適切なのは？",
+          choices: [
+            "診断書の病名から回復の見通しを上司が判断し、復帰日をその場で決める",
+            "診断書に記載された療養の指示を尊重し、当面の勤務の扱いを整理する。就業規則等を確認し、必要に応じて産業医などの意見も踏まえ、会社として対応を決める",
+            "病名や経緯を詳しく聞き、職場の全員に共有して配慮してもらう",
+            "診断書があれば自動的に休職になるので、手続きだけ進める"
+          ],
+          answer: 1,
+          why: "診断書は、療養の期間や配慮の目安を知るための大切な資料です。ただし、病名から回復の見通しを上司が読み解くものではありません。書かれている期間や配慮事項を確認し、休みの扱いや今後の進め方を、会社の決め方に沿って整理します。その場で即決せず、まずは診断書を受け取り、当面の休みの扱い・必要な手続き・次回の連絡方法を本人に伝えます。",
+          avoid: "病名や経緯を職場の全員に共有することです。配慮のために伝える必要がある場合も、伝える相手と内容は必要最小限に絞ります。また、診断書だけで自動的に扱いが決まると思い込むことも避けます。就業規則の定めの確認が必要です。",
+          expert: "病気の診断や治療、療養の必要性については主治医の判断を尊重します。就業上の配慮や復職については、必要に応じて産業医などの意見を聞き、就業規則等に沿って会社として勤務の扱いを決めます。"
+        },
+        {
+          id: "M009",
+          cat: "ハラスメント",
+          quote: "「上司から、みんなの前で強い口調で叱責されました」",
+          context: "従業員が「パワハラではないか」と相談してきました。本人は「大事にはしたくない」とも言っています。相談を受けたのは、その上司と普段から一緒に仕事をしている管理職です。",
+          question: "相談を受けた管理職として、まずすることは？",
+          choices: [
+            "その場でパワハラかどうかを判断し、相手の上司に注意する",
+            "「大事にしたくない」という言葉を受けて、記録せず様子を見る",
+            "本人の安全と希望を確認し、いつ・どこで・何があったと本人が話しているかを記録して、決められた相談窓口・担当へつなぐ",
+            "本人に、上司と直接話し合って解決するよう勧める"
+          ],
+          answer: 2,
+          why: "相談を受けた人が、その場でハラスメントかどうかを決めるものではありません。まず本人の安全と、今どうしたいかという希望を確認し、いつ・どこで・何があったかを本人が話している内容として記録します。申告内容と、会社が確認した事実とは区別して扱います。そのうえで、決められた相談窓口や担当へつなぐことが、会社としての対応の始まりです。本人の希望は尊重しますが、被害の継続や拡大を防ぐため、会社として必要な対応を行う場合があります。その際は、対応の目的や情報を共有する範囲を本人に説明し、プライバシーに配慮して進めます。",
+          avoid: "記録せずに様子を見ること、本人に相手と直接の話し合いを勧めること、そして相談を受けた管理職が単独で調べたり注意したりすることです。また、対応のためには関係者へ共有が必要になる場合があるため、「絶対に誰にも言わない」と約束することも避けます。共有する範囲は本人へ説明します。その場でハラスメントかどうかを判断して相手に注意することは、事実確認や中立性を損なうおそれがあるため避けます。本人の希望や安全性を確認せずに当事者同士の話し合いでの解決を求めることも不適切です。",
+          expert: "事実の確認や当事者への対応は、相談窓口や担当が役割を分けて進めます。相談したことを理由とした不利益な扱いがないよう、会社として目を配ることも必要です。判断に迷う場合は、社労士や弁護士など専門家へつなぎます。相談対象者と近い関係の管理職など、公正な対応が難しい場合は、別の担当や外部の相談窓口へつなぎます。"
+        },
+        {
+          id: "M023",
+          cat: "ストレスチェック",
+          quote: "「ストレスチェックの個人結果を、全員分見せてほしい」",
+          context: "ストレスチェックの受検が終わったばかりです。社長は「心配な社員を早めにフォローしたい」と言っています。担当者は結果の扱いを社長へ説明する立場です。",
+          question: "担当者として、まず伝える・対応することは？",
+          choices: [
+            "社長にだけなら、全員分の個人結果を渡してよい",
+            "個人結果は本人のもので、同意なく会社へ開示できないことを伝え、集団分析や実施状況の活用を提案する",
+            "高ストレスの人だけ、名前を伏せて結果を渡す",
+            "本人に知らせず、結果を見て会社が面談する相手を決める"
+          ],
+          answer: 1,
+          why: "ストレスチェックの個人結果は、実施者から本人に直接通知されます。本人の同意なく会社へ提供することはできません。社長の「フォローしたい」という気持ち自体は大切にしつつ、本人の同意なく個人結果を取得するのではなく、会社は受検の実施状況や、適切に提供された集団分析の結果を活用して、職場環境の改善につなげることができます。職場全体の傾向から、業務量や進め方の見直しにつなげます。",
+          avoid: "「社長だけなら」「名前を伏せれば」という形でも、個人が分かる結果を会社へ渡すことです。本人に知らせず結果で人を選ぶことも、制度への信頼を損ない、次の受検をためらわせます。名前を伏せても、部署や属性で誰か分かってしまう場合は個人が特定されるため、同じく避けます。",
+          expert: "高ストレスと判定され、実施者が医師による面接指導を必要と認めた従業員から申出があった場合、会社は医師による面接指導を実施する必要があります。会社は申出の方法を案内し、本人が安心して申し出られる環境を整えることが大切です。会社が結果そのものを見るのではなく、集団分析をもとにした職場の改善も会社の役割です。集団分析結果を会社に提供する場合は、個人が特定されないよう、原則として受検者10人以上の集団を単位とします。10人未満の集団については、個人の特定を防ぐための取扱いが必要です。"
+        }
+      ];
+
+      var LETTERS = ["A","B","C","D"];
+      var state = {
+        order: [],        // array of question indices in play order
+        pos: 0,           // position in order
+        answers: {},      // qIndex -> chosen choice index (or null)
+        mode: "all"       // all | random | single | retry
+      };
+
+      var elHome = document.getElementById("view-home");
+      var elQuiz = document.getElementById("view-quiz");
+      var elResult = document.getElementById("view-result");
+
+      function show(view){
+        elHome.classList.toggle("hidden", view !== "home");
+        elQuiz.classList.toggle("hidden", view !== "quiz");
+        elResult.classList.toggle("hidden", view !== "result");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function shuffled(arr){
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function renderSceneList(){
+        var list = document.getElementById("scene-list");
+        list.innerHTML = "";
+        QUESTIONS.forEach(function(q, i){
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scene-row";
+          var statusHtml = '<span class="scene-status">未挑戦</span>';
+          if (state.answers.hasOwnProperty(i)){
+            if (state.answers[i] === q.answer) statusHtml = '<span class="scene-status done-ok">✓ 正解</span>';
+            else statusHtml = '<span class="scene-status done-ng">復習しよう</span>';
+          }
+          btn.innerHTML =
+            '<span class="scene-num">' + (i + 1) + '</span>' +
+            '<span class="scene-row-main">' +
+              '<span class="chip cat">' + q.cat + '</span><span class="chip">' + q.id + ' ・ 想定事例</span>' +
+              '<span class="scene-row-quote">' + q.quote + '</span>' +
+              '<p class="scene-row-desc">' + q.question + '</p>' +
+            '</span>' + statusHtml;
+          btn.addEventListener("click", function(){ startQuiz([i], "single"); });
+          list.appendChild(btn);
+        });
+      }
+
+      function startQuiz(order, mode){
+        state.order = order.slice();
+        state.mode = mode;
+        state.pos = 0;
+        if (mode === "all" || mode === "random" || mode === "retry"){
+          order.forEach(function(qi){ delete state.answers[qi]; });
+        }
+        renderQuestion();
+        show("quiz");
+      }
+
+      function currentQIndex(){ return state.order[state.pos]; }
+
+      function renderQuestion(){
+        var qi = currentQIndex();
+        var q = QUESTIONS[qi];
+        document.getElementById("q-current").textContent = state.pos + 1;
+        document.getElementById("q-total").textContent = state.order.length;
+        document.getElementById("progress-fill").style.width = ((state.pos) / state.order.length * 100) + "%";
+        document.getElementById("q-chips").innerHTML =
+          '<span class="chip cat">' + q.cat + '</span><span class="chip">' + q.id + ' ・ 想定事例</span>';
+        document.getElementById("q-quote").textContent = q.quote;
+        document.getElementById("q-context").textContent = q.context;
+        document.getElementById("q-question").innerHTML = q.question +
+          '<small>4つの選択肢から、まずの一手を1つ選んでください。</small>';
+
+        var box = document.getElementById("q-choices");
+        box.innerHTML = "";
+        var answered = state.answers.hasOwnProperty(qi);
+        q.choices.forEach(function(text, ci){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "choice";
+          b.innerHTML = '<span class="letter">' + LETTERS[ci] + '</span><span>' + text + '</span><span class="mark"></span>';
+          if (answered){
+            b.disabled = true;
+            if (ci === q.answer){ b.classList.add("correct"); b.querySelector(".mark").textContent = "✓"; }
+            else if (ci === state.answers[qi]){ b.classList.add("wrong"); b.querySelector(".mark").textContent = "✕"; }
+          }
+          b.addEventListener("click", function(){ answer(qi, ci); });
+          box.appendChild(b);
+        });
+
+        var fb = document.getElementById("q-feedback");
+        if (answered){
+          showFeedback(q, state.answers[qi] === q.answer);
+        } else {
+          fb.className = "feedback";
+          fb.innerHTML = "";
+        }
+        updateNextBtn();
+      }
+
+      function answer(qi, ci){
+        if (state.answers.hasOwnProperty(qi)) return;
+        state.answers[qi] = ci;
+        renderQuestion();
+      }
+
+      function showFeedback(q, isOk){
+        var fb = document.getElementById("q-feedback");
+        fb.className = "feedback show " + (isOk ? "ok" : "ng");
+        fb.innerHTML =
+          '<div class="feedback-head"><span class="badge">' + (isOk ? "✓" : "!") + '</span>' +
+          (isOk ? "その対応が、まずの一手です" : "まずの一手は、別の選択肢です") + '</div>' +
+          '<p>' + (isOk
+            ? "考え方は合っています。下の解説で、避けたい対応と専門家につなぐ目安もあわせて確認してください。"
+            : "気持ちは分かりますが、最初の一手としては順番が異なります。正解は <b>「" + q.choices[q.answer] + "」</b> です。理由を確認してください。") + '</p>' +
+          '<div class="explain-grid">' +
+            '<div class="explain-item why"><h4><span class="dot"></span>なぜ、これが先か</h4><p>' + q.why + '</p></div>' +
+            '<div class="explain-item avoid"><h4><span class="dot"></span>避けたい対応</h4><p>' + q.avoid + '</p></div>' +
+            '<div class="explain-item expert"><h4><span class="dot"></span>専門家につなぐ目安 ・ 会社の役割</h4><p>' + q.expert + '</p></div>' +
+          '</div>' +
+          '<p class="source">想定事例 ' + q.id + '（' + q.cat + '）をもとにした解説です。医学的・法的な断定ではなく、まず確認したい対応の考え方を示しています。</p>';
+        document.getElementById("progress-fill").style.width = ((state.pos + 1) / state.order.length * 100) + "%";
+      }
+
+      function updateNextBtn(){
+        var btn = document.getElementById("btn-next");
+        var qi = currentQIndex();
+        var answered = state.answers.hasOwnProperty(qi);
+        var isLast = state.pos === state.order.length - 1;
+        btn.disabled = !answered;
+        btn.textContent = !answered ? "答えを選んでください" : (isLast ? "結果を見る →" : "次の場面へ →");
+      }
+
+      document.getElementById("btn-next").addEventListener("click", function(){
+        if (state.pos < state.order.length - 1){
+          state.pos++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          renderResult();
+          show("result");
+        }
+      });
+      document.getElementById("btn-quit").addEventListener("click", function(){ renderSceneList(); show("home"); });
+      document.getElementById("btn-prev-list").addEventListener("click", function(){ renderSceneList(); show("home"); });
+      document.getElementById("btn-start-all").addEventListener("click", function(){
+        startQuiz([0,1,2,3,4], "all");
+      });
+      document.getElementById("btn-start-random").addEventListener("click", function(){
+        startQuiz(shuffled([0,1,2,3,4]), "random");
+      });
+
+      function renderResult(){
+        var total = state.order.length;
+        var correct = 0;
+        state.order.forEach(function(qi){ if (state.answers[qi] === QUESTIONS[qi].answer) correct++; });
+        var pct = total ? Math.round(correct / total * 100) : 0;
+        document.getElementById("score-num").textContent = correct + " / " + total;
+        document.getElementById("score-ring").style.setProperty("--pct", pct);
+
+        var msg, sub;
+        if (correct === total){
+          msg = "全問、まずの一手を押さえられました";
+          sub = "どの場面でも「安全の確認 → 事実の整理 → 専門家につなぐ → 会社として判断」の順番が身についています。現場でもこの順番を思い出してください。";
+        } else if (correct >= Math.ceil(total * 0.6)){
+          msg = "あと少しで、順番がつかめます";
+          sub = "迷った問題は、知識よりも「何を先にするか」の順番でつまずいていることが多いです。下の振り返りで、間違えた問題の解説だけ読み直してみてください。";
+        } else {
+          msg = "ここからが勉強の始まりです";
+          sub = "管理職が医学的な判断をしないこと、個人の健康情報を広げないこと、安全を最優先にすること。この3つを軸に、解説を読み直してから解き直してみてください。";
+        }
+        document.getElementById("result-msg").textContent = msg;
+        document.getElementById("result-sub").textContent = sub;
+
+        // Category breakdown (over answered in this run)
+        var cats = {};
+        state.order.forEach(function(qi){
+          var c = QUESTIONS[qi].cat;
+          if (!cats[c]) cats[c] = { total: 0, correct: 0 };
+          cats[c].total++;
+          if (state.answers[qi] === QUESTIONS[qi].answer) cats[c].correct++;
+        });
+        var bd = document.getElementById("cat-breakdown");
+        bd.innerHTML = "<h3 style='margin:0 0 2px;font-size:15px;'>カテゴリ別の結果</h3>";
+        Object.keys(cats).forEach(function(c){
+          var d = cats[c];
+          var p = Math.round(d.correct / d.total * 100);
+          var row = document.createElement("div");
+          row.className = "cat-row";
+          row.innerHTML = '<span class="cat-name">' + c + '</span>' +
+            '<span class="cat-track"><span class="cat-fill" style="display:block;width:' + p + '%"></span></span>' +
+            '<span class="cat-score">' + d.correct + ' / ' + d.total + '</span>';
+          bd.appendChild(row);
+        });
+
+        // Review list
+        var rl = document.getElementById("review-list");
+        rl.innerHTML = "<h3 style='margin:8px 0 2px;font-size:15px;'>1問ずつの振り返り</h3>";
+        state.order.forEach(function(qi, idx){
+          var q = QUESTIONS[qi];
+          var ok = state.answers[qi] === q.answer;
+          var item = document.createElement("div");
+          item.className = "review-item";
+          item.innerHTML =
+            '<div class="r-head"><span class="r-q">Q' + (idx + 1) + '　' + q.quote + '</span>' +
+            '<span class="r-tag ' + (ok ? "ok" : "ng") + '">' + (ok ? "✓ 正解" : "要復習") + '</span></div>' +
+            '<p class="r-a">まずの一手：<b>' + q.choices[q.answer] + '</b></p>' +
+            (ok ? '' : '<p class="r-a">あなたの回答：' + q.choices[state.answers[qi]] + '</p>');
+          rl.appendChild(item);
+        });
+
+        var wrong = state.order.filter(function(qi){ return state.answers[qi] !== QUESTIONS[qi].answer; });
+        var btnWrong = document.getElementById("btn-retry-wrong");
+        btnWrong.disabled = wrong.length === 0;
+        btnWrong.textContent = wrong.length === 0 ? "間違えた問題はありません" : "間違えた問題だけ解き直す（" + wrong.length + "問）";
+        btnWrong.onclick = function(){ if (wrong.length) startQuiz(wrong, "retry"); };
+      }
+
+      document.getElementById("btn-retry-all").addEventListener("click", function(){
+        startQuiz([0,1,2,3,4], "all");
+      });
+      document.getElementById("btn-to-home").addEventListener("click", function(){
+        renderSceneList(); show("home");
+      });
+
+      renderSceneList();
+    </script>
+  </body>
+</html>
