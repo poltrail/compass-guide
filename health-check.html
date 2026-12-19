@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Compass 産業保健体制無料チェック</title>
+    <style>
+      :root{
+        --green:#2e7d5b;
+        --green-dark:#256a4c;
+        --green-soft:#e8f3ee;
+        --bg:#f7f8f7;
+        --surface:#ffffff;
+        --ink:#1f2a24;
+        --muted:#5c6b62;
+        --line:#d9e2dc;
+        --warn-bg:#fdf3e3;
+        --warn-line:#e3c07a;
+        --warn-ink:#6b4e12;
+        --chip-ready-bg:#e3f1e9; --chip-ready-ink:#256a4c;
+        --chip-partial-bg:#fdf0d3; --chip-partial-ink:#7a5a10;
+        --chip-not-bg:#fbe4e0; --chip-not-ink:#8c2f22;
+        --chip-unknown-bg:#e6ebef; --chip-unknown-ink:#44545f;
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#121714;
+          --surface:#1b221e;
+          --ink:#eef3f0;
+          --muted:#a9bab0;
+          --line:#334139;
+          --green-soft:#20362b;
+          --warn-bg:#2e2716;
+          --warn-line:#7a6230;
+          --warn-ink:#f0d48a;
+          --chip-ready-bg:#203d2f; --chip-ready-ink:#8fd3ae;
+          --chip-partial-bg:#3d3319; --chip-partial-ink:#f0d48a;
+          --chip-not-bg:#402722; --chip-not-ink:#f2a49a;
+          --chip-unknown-bg:#2a343b; --chip-unknown-ink:#b9c9d4;
+        }
+      }
+      *{box-sizing:border-box;}
+      html{-webkit-text-size-adjust:100%;}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--ink);
+        font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,"Noto Sans JP",system-ui,sans-serif;
+        line-height:1.75;
+        font-size:16px;
+        padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+      }
+      button, a.btn{ min-height:44px; }
+      .wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px;}
+      .card{
+        background:var(--surface);
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        padding:24px 20px;
+      }
+      @media(min-width:640px){ .card{padding:32px 32px;} .wrap{padding-top:32px;} }
+      h1{font-size:1.55rem;line-height:1.4;margin:0 0 12px;letter-spacing:.01em;}
+      h2{font-size:1.15rem;line-height:1.5;margin:0 0 14px;}
+      h3{font-size:1rem;margin:0 0 8px;}
+      p{margin:0 0 14px;}
+      .lead{color:var(--muted);font-size:1.02rem;}
+      .badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;}
+      .badge{
+        display:inline-flex;align-items:center;
+        background:var(--green-soft);color:var(--green-dark);
+        border:1px solid var(--line);
+        font-size:.85rem;font-weight:700;
+        padding:6px 12px;border-radius:999px;line-height:1.4;
+      }
+      @media (prefers-color-scheme: dark){ .badge{color:#8fd3ae;} }
+      .warn{
+        background:var(--warn-bg);
+        border:1px solid var(--warn-line);
+        color:var(--warn-ink);
+        border-radius:10px;
+        padding:14px 16px;
+        margin:18px 0;
+        font-size:.94rem;
+      }
+      .warn strong{display:block;margin-bottom:4px;}
+      .note{
+        background:var(--bg);
+        border:1px solid var(--line);
+        border-radius:10px;
+        padding:14px 16px;
+        font-size:.92rem;color:var(--muted);
+        margin:18px 0;
+      }
+      .note strong{color:var(--ink);display:block;margin-bottom:4px;}
+      .disclaimer{font-size:.78rem;color:var(--muted);line-height:1.7;margin-top:20px;}
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        border-radius:10px;border:1px solid transparent;
+        font:inherit;font-weight:700;cursor:pointer;
+        padding:10px 20px;text-decoration:none;
+        transition:background .15s, border-color .15s;
+      }
+      .btn-primary{background:var(--green);color:#fff;width:100%;font-size:1.05rem;padding:14px 20px;}
+      .btn-primary:hover{background:var(--green-dark);}
+      .btn-primary:disabled{background:#9db8ab;cursor:not-allowed;}
+      @media (prefers-color-scheme: dark){ .btn-primary:disabled{background:#3a4a41;color:#a9bab0;} }
+      .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line);}
+      .btn-ghost:hover{border-color:var(--green);color:var(--green);}
+      .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+      .btn-row .btn{flex:1 1 auto;}
+      /* progress */
+      .progress-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:.9rem;color:var(--muted);}
+      .progress-head .qcount{font-weight:700;color:var(--ink);}
+      .progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden;margin-bottom:24px;}
+      .progress-bar{height:100%;background:var(--green);border-radius:999px;transition:width .25s ease;}
+      @media (prefers-reduced-motion: reduce){ .progress-bar{transition:none;} }
+      .q-domain{
+        display:inline-block;font-size:.82rem;font-weight:700;color:var(--green-dark);
+        background:var(--green-soft);border-radius:6px;padding:2px 10px;margin-bottom:10px;
+      }
+      @media (prefers-color-scheme: dark){ .q-domain{color:#8fd3ae;} }
+      .q-text{font-size:1.12rem;font-weight:700;line-height:1.6;margin:0 0 20px;}
+      .options{display:grid;gap:10px;}
+      .option{
+        display:flex;gap:12px;align-items:flex-start;
+        border:1.5px solid var(--line);border-radius:12px;
+        padding:14px 16px;cursor:pointer;background:var(--surface);
+        min-height:56px;
+      }
+      .option:hover{border-color:var(--green);}
+      .option input{margin-top:5px;width:20px;height:20px;accent-color:var(--green);flex:none;cursor:pointer;}
+      .option .opt-main{font-weight:700;display:block;line-height:1.5;}
+      .option .opt-sub{font-size:.86rem;color:var(--muted);display:block;line-height:1.5;}
+      .option.selected{border-color:var(--green);background:var(--green-soft);}
+      .q-nav{display:flex;gap:10px;margin-top:24px;}
+      .q-nav .btn-next{flex:1;}
+      /* results */
+      .headline{
+        font-size:1.12rem;font-weight:700;line-height:1.65;
+        background:var(--green-soft);border-radius:10px;padding:16px 18px;margin:16px 0 20px;
+      }
+      .counts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:28px;}
+      @media(min-width:560px){ .counts{grid-template-columns:repeat(4,1fr);} }
+      .count-cell{border:1px solid var(--line);border-radius:10px;padding:12px 10px;text-align:center;background:var(--surface);}
+      .count-cell .c-label{font-size:.82rem;color:var(--muted);display:block;line-height:1.5;}
+      .count-cell .c-num{font-size:1.5rem;font-weight:800;line-height:1.3;}
+      .count-cell .c-num small{font-size:.85rem;font-weight:700;}
+      section.block{margin-top:28px;}
+      section.block > h2{border-bottom:2px solid var(--green);padding-bottom:6px;}
+      .priority-item, .result-item{
+        border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;background:var(--surface);
+      }
+      .item-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;}
+      .item-title{font-weight:700;}
+      .chip{
+        display:inline-flex;align-items:center;font-size:.78rem;font-weight:700;
+        border-radius:999px;padding:2px 10px;line-height:1.6;white-space:nowrap;
+      }
+      .chip-ready{background:var(--chip-ready-bg);color:var(--chip-ready-ink);}
+      .chip-partial{background:var(--chip-partial-bg);color:var(--chip-partial-ink);}
+      .chip-not_ready{background:var(--chip-not-bg);color:var(--chip-not-ink);}
+      .chip-unknown{background:var(--chip-unknown-bg);color:var(--chip-unknown-ink);}
+      .action{font-size:.92rem;color:var(--muted);margin:0;}
+      .action::before{content:"確認すること：";font-weight:700;color:var(--ink);}
+      .link-list{display:grid;gap:10px;}
+      @media(min-width:560px){ .link-list.two{grid-template-columns:1fr 1fr;} }
+      .link-card{
+        display:block;border:1px solid var(--line);border-radius:10px;padding:16px;
+        text-decoration:none;color:var(--ink);background:var(--surface);min-height:44px;
+      }
+      .link-card:hover{border-color:var(--green);}
+      .link-card .lc-title{font-weight:700;color:var(--green);display:block;margin-bottom:4px;line-height:1.5;}
+      @media (prefers-color-scheme: dark){ .link-card .lc-title{color:#8fd3ae;} }
+      .link-card .lc-sub{font-size:.88rem;color:var(--muted);display:block;line-height:1.6;}
+      .hidden{display:none !important;}
+      :focus-visible{outline:3px solid var(--green);outline-offset:2px;}
+      @media print{
+        body{background:#fff;}
+        .no-print{display:none !important;}
+        .card{border:none;padding:0;}
+        .wrap{max-width:none;}
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ===== START ===== -->
+      <div id="screen-start" class="card">
+        <h1>Compass 産業保健体制無料チェック</h1>
+        <p class="lead">経営者・人事担当者のための、会社の産業保健体制を振り返るセルフチェックです。</p>
+        <div class="badges">
+          <span class="badge">全10問・選択式</span>
+          <span class="badge">無料・登録不要</span>
+          <span class="badge">個人情報の入力なし</span>
+        </div>
+        <p>従業員の健康問題が起きたとき、誰に相談し、どう対応するか。自社の仕組みがどの程度整っているかを、10の項目で確認します。結果はその場で表示され、回答が外部に送信・保存されることはありません。</p>
+        <div class="warn">
+          <strong>このチェックは緊急相談ではありません</strong>
+          生命・身体に差し迫った危険がある場合は、まず119番など適切な緊急窓口へ連絡してください。
+        </div>
+        <div class="note">
+          <strong>共通の質問：貴社では、以下の仕組みがどの程度整っていますか？</strong>
+          企業全体を基本とし、事業場ごとに運用が違う場合は、対象の事業場を想定してお答えください。「対象外かな」と思う項目も、まず「分からない」を選んで、必要性を確認するところから始めてください。このチェックで制度の適用有無を判定するものではありません。
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-start">チェックを始める</button>
+        <p class="disclaimer">本チェックは、回答に基づく一般的な参考情報を表示するものです。医療上の診断、法令適合性の判定、職場の安全性の保証ではありません。具体的な判断が必要な場合は、産業医・社会保険労務士等の専門家や所轄労働基準監督署へご相談ください。</p>
+      </div>
+
+      <!-- ===== QUESTION ===== -->
+      <div id="screen-question" class="card hidden">
+        <div class="progress-head">
+          <span class="qcount" id="q-count">質問 1 / 10</span>
+          <span id="q-domain-label"></span>
+        </div>
+        <div class="progress" role="progressbar" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progress-bar-wrap">
+          <div class="progress-bar" id="progress-bar" style="width:10%"></div>
+        </div>
+        <span class="q-domain" id="q-domain"></span>
+        <p class="q-text" id="q-text"></p>
+        <div class="options" id="q-options" role="radiogroup" aria-label="回答の選択肢"></div>
+        <div class="q-nav no-print">
+          <button type="button" class="btn btn-ghost" id="btn-back">戻る</button>
+          <button type="button" class="btn btn-primary btn-next" id="btn-next" disabled>次へ</button>
+        </div>
+      </div>
+
+      <!-- ===== RESULT ===== -->
+      <div id="screen-result" class="card hidden">
+        <h1>Compass 産業保健体制チェック結果</h1>
+        <div class="headline" id="result-headline"></div>
+
+        <div class="counts" id="result-counts"></div>
+
+        <section class="block" id="section-priority">
+          <h2>まず確認したいこと</h2>
+          <div id="priority-list"></div>
+        </section>
+
+        <section class="block">
+          <h2>すべての結果</h2>
+          <div id="all-list"></div>
+        </section>
+
+        <section class="block no-print">
+          <h2>もっと詳しく確認する</h2>
+          <div class="link-list two">
+            <a class="link-card" href="https://poltrail.jp/library/diagnoses/stress-check-diagnosis" target="_blank" rel="noopener">
+              <span class="lc-title">ストレスチェック体制診断（既存の専門診断）</span>
+              <span class="lc-sub">ストレスチェックの運用体制を9問で詳しく確認できます</span>
+            </a>
+            <a class="link-card" href="https://poltrail.jp/library/diagnoses/safety-mental-check" target="_blank" rel="noopener">
+              <span class="lc-title">安全衛生・メンタルヘルス診断（既存の専門診断）</span>
+              <span class="lc-sub">衛生管理・メンタルヘルス対策の準備度を6問で確認できます</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="block no-print">
+          <h2>相談する（任意）</h2>
+          <div class="link-list two">
+            <a class="link-card" href="https://docs.google.com/forms/d/e/1FAIpQLSeopqlgnJowhmUX8WZ1wJTSEkyawugvHOFzGe3XBGxCRAiFdA/viewform" target="_blank" rel="noopener">
+              <span class="lc-title">無料相談フォームへ</span>
+              <span class="lc-sub">まだご契約されていない企業様はこちら</span>
+            </a>
+            <a class="link-card" href="https://docs.google.com/forms/d/e/1FAIpQLScqOX9fZys84Krm16xZRnZzRciRlLaqEbXNB4XpYNEgqW6HBw/viewform" target="_blank" rel="noopener">
+              <span class="lc-title">ご契約企業様専用相談フォームへ</span>
+              <span class="lc-sub">すでにご契約中の企業様はこちら</span>
+            </a>
+          </div>
+        </section>
+
+        <div class="btn-row no-print">
+          <button type="button" class="btn btn-ghost" id="btn-print">結果を印刷する</button>
+          <button type="button" class="btn btn-ghost" id="btn-review">回答を見直す</button>
+          <button type="button" class="btn btn-ghost" id="btn-restart">最初からやり直す</button>
+        </div>
+
+        <p class="disclaimer">本チェックは回答に基づく参考情報です。医療上の診断、法令適合性、職場の安全性の保証ではありません。緊急対応を目的としたものではありません。生命・身体の危険が差し迫る場合は適切な緊急窓口へ連絡してください。回答はお使いのブラウザの中だけで処理され、外部に送信・保存されることはありません。</p>
+      </div>
+
+    </main>
+
+    <script>
+      var QUESTIONS = [
+        { n:1, domain:"相談先", text:"従業員の健康問題が生じたとき、担当者が相談できる社内外の窓口は決まっていますか？", action:"担当者・代替先・外部の相談先を整理する。" },
+        { n:2, domain:"初期対応", text:"従業員から体調不良や心身の不調を申し出られた場合の、最初の対応手順は決まっていますか？", action:"初動の確認項目、連絡先、対応者の役割を共有する。" },
+        { n:3, domain:"休職・復職", text:"休職や復職が必要になった場合、社内の手続きと関係者の役割を確認できる仕組みがありますか？", action:"就業規則・手順を確認し、必要な専門家の意見を得る流れを整理する。" },
+        { n:4, domain:"ストレス対策", text:"自社の状況に応じたストレスチェックの実施・結果活用について、担当や進め方を確認していますか？", action:"事業場の規模・制度の適用条件と、実施後の活用方法を確認する。" },
+        { n:5, domain:"ハラスメント", text:"ハラスメントの相談を受けた際、適切な窓口につなぎ、対応を進める仕組みがありますか？", action:"窓口・対応者・相談者への配慮・利益相反時の経路を点検する。" },
+        { n:6, domain:"健康診断", text:"健康診断後に必要な対応がある場合、社内で確認して進める仕組みがありますか？", action:"健診後の対応手順と必要に応じた専門家への相談先を確認する。" },
+        { n:7, domain:"身体の健康", text:"腰痛や身体への負担など、職場の作業に関わる健康課題を確認し、改善を検討する機会がありますか？", action:"負担が生じやすい業務を確認し、作業環境・方法・専門家支援を検討する。" },
+        { n:8, domain:"教育・研修", text:"管理職が従業員の健康問題への対応や相談先について学ぶ機会がありますか？", action:"管理職に必要な知識・研修テーマと相談先を整理する。" },
+        { n:9, domain:"情報管理", text:"従業員の健康に関する情報を、誰がどの範囲で取り扱うか決めていますか？", action:"情報の利用目的、アクセス範囲、共有手順を確認する。" },
+        { n:10, domain:"緊急時", text:"生命や身体への差し迫った危険がある場合の連絡先と緊急時の対応手順は共有されていますか？", action:"通常の相談窓口とは別に、緊急時の連絡・安全確保の手順を確認する。" }
+      ];
+
+      var OPTIONS = [
+        { value:"ready", label:"整っている", sub:"仕組みがあり、必要時に使える" },
+        { value:"partial", label:"一部整っている", sub:"整備中・運用にばらつきがある" },
+        { value:"not_ready", label:"まだ整っていない", sub:"仕組みがない" },
+        { value:"unknown", label:"分からない", sub:"確認していない・把握できていない" }
+      ];
+
+      var LABELS = { ready:"整っている", partial:"一部整っている", not_ready:"まだ整っていない", unknown:"分からない" };
+      var PRIORITY_ORDER = [10, 9, 2, 1];
+
+      var answers = {}; // question number -> option value (memory only, never stored or sent)
+      var current = 1;
+
+      var elStart = document.getElementById("screen-start");
+      var elQuestion = document.getElementById("screen-question");
+      var elResult = document.getElementById("screen-result");
+      var elQCount = document.getElementById("q-count");
+      var elQDomainTop = document.getElementById("q-domain-label");
+      var elProgressWrap = document.getElementById("progress-bar-wrap");
+      var elProgressBar = document.getElementById("progress-bar");
+      var elQDomain = document.getElementById("q-domain");
+      var elQText = document.getElementById("q-text");
+      var elQOptions = document.getElementById("q-options");
+      var elBtnBack = document.getElementById("btn-back");
+      var elBtnNext = document.getElementById("btn-next");
+
+      function show(screen){
+        elStart.classList.toggle("hidden", screen !== "start");
+        elQuestion.classList.toggle("hidden", screen !== "question");
+        elResult.classList.toggle("hidden", screen !== "result");
+        window.scrollTo(0, 0);
+      }
+
+      function esc(s){
+        return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      }
+
+      function renderQuestion(){
+        var q = QUESTIONS[current - 1];
+        elQCount.textContent = "質問 " + current + " / 10";
+        elQDomainTop.textContent = "Q" + q.n + " " + q.domain;
+        elProgressWrap.setAttribute("aria-valuenow", String(current));
+        elProgressBar.style.width = (current * 10) + "%";
+        elQDomain.textContent = "Q" + q.n + "｜" + q.domain;
+        elQText.textContent = q.text;
+        elQOptions.innerHTML = "";
+        OPTIONS.forEach(function(opt){
+          var label = document.createElement("label");
+          label.className = "option" + (answers[q.n] === opt.value ? " selected" : "");
+          var input = document.createElement("input");
+          input.type = "radio";
+          input.name = "q" + q.n;
+          input.value = opt.value;
+          input.checked = answers[q.n] === opt.value;
+          input.addEventListener("change", function(){
+            answers[q.n] = opt.value;
+            var nodes = elQOptions.querySelectorAll(".option");
+            for (var i = 0; i < nodes.length; i++) nodes[i].classList.remove("selected");
+            label.classList.add("selected");
+            elBtnNext.disabled = false;
+          });
+          var textWrap = document.createElement("span");
+          var main = document.createElement("span");
+          main.className = "opt-main"; main.textContent = opt.label;
+          var sub = document.createElement("span");
+          sub.className = "opt-sub"; sub.textContent = opt.sub;
+          textWrap.appendChild(main); textWrap.appendChild(sub);
+          label.appendChild(input); label.appendChild(textWrap);
+          elQOptions.appendChild(label);
+        });
+        elBtnBack.textContent = "戻る";
+        elBtnNext.textContent = current === 10 ? "結果を見る" : "次へ";
+        elBtnNext.disabled = !answers[q.n];
+      }
+
+      function renderResult(){
+        var counts = { ready:0, partial:0, not_ready:0, unknown:0 };
+        QUESTIONS.forEach(function(q){ counts[answers[q.n]]++; });
+        var nonReady = QUESTIONS.filter(function(q){ return answers[q.n] !== "ready"; });
+        var nonReadyCount = nonReady.length;
+
+        var headline;
+        if (nonReadyCount === 0) {
+          headline = "回答上は、全項目の仕組みが整っています。運用状況や必要な制度の確認を続けましょう。";
+        } else if (counts.unknown > 0) {
+          headline = "回答上、確認したい項目が" + nonReadyCount + "件あります。まず、分からない項目の状況や手順を確認してみましょう。";
+        } else {
+          headline = "回答上、確認したい項目が" + nonReadyCount + "件あります。まず、まだ整っていない・一部整っている項目から確認してみましょう。";
+        }
+        document.getElementById("result-headline").textContent = headline;
+
+        var order = ["ready","partial","not_ready","unknown"];
+        var countsHtml = "";
+        order.forEach(function(key){
+          countsHtml += '<div class="count-cell"><span class="c-label">' + esc(LABELS[key]) + '</span><span class="c-num">' + counts[key] + '<small>件</small></span></div>';
+        });
+        document.getElementById("result-counts").innerHTML = countsHtml;
+
+        // Priority: Q10, Q9, Q2, Q1 first, then remaining non-ready in ascending order
+        var byNum = {};
+        nonReady.forEach(function(q){ byNum[q.n] = q; });
+        var picked = [];
+        PRIORITY_ORDER.forEach(function(n){
+          if (byNum[n] && picked.length < 3) picked.push(byNum[n]);
+        });
+        if (picked.length < 3) {
+          nonReady.forEach(function(q){
+            if (picked.length < 3 && picked.indexOf(q) === -1) picked.push(q);
+          });
+        }
+        var secPriority = document.getElementById("section-priority");
+        if (picked.length === 0) {
+          secPriority.classList.add("hidden");
+        } else {
+          secPriority.classList.remove("hidden");
+          var pHtml = "";
+          picked.forEach(function(q){
+            pHtml += '<div class="priority-item"><div class="item-head"><span class="item-title">Q' + q.n + " " + esc(q.domain) + "｜" + esc(LABELS[answers[q.n]]) + '</span><span class="chip chip-' + answers[q.n] + '">' + esc(LABELS[answers[q.n]]) + '</span></div><p class="action">' + esc(q.action) + '</p></div>';
+          });
+          document.getElementById("priority-list").innerHTML = pHtml;
+        }
+
+        var aHtml = "";
+        QUESTIONS.forEach(function(q){
+          var v = answers[q.n];
+          aHtml += '<div class="result-item"><div class="item-head"><span class="item-title">Q' + q.n + " " + esc(q.domain) + '</span><span class="chip chip-' + v + '">' + esc(LABELS[v]) + '</span></div>';
+          if (v !== "ready") aHtml += '<p class="action">' + esc(q.action) + '</p>';
+          aHtml += '</div>';
+        });
+        document.getElementById("all-list").innerHTML = aHtml;
+      }
+
+      document.getElementById("btn-start").addEventListener("click", function(){
+        current = 1;
+        renderQuestion();
+        show("question");
+      });
+
+      elBtnBack.addEventListener("click", function(){
+        if (current === 1) { show("start"); return; }
+        current--;
+        renderQuestion();
+      });
+
+      elBtnNext.addEventListener("click", function(){
+        if (!answers[current]) return;
+        if (current === 10) { renderResult(); show("result"); return; }
+        current++;
+        renderQuestion();
+      });
+
+      document.getElementById("btn-print").addEventListener("click", function(){ window.print(); });
+      document.getElementById("btn-review").addEventListener("click", function(){
+        current = 1;
+        renderQuestion();
+        show("question");
+      });
+      document.getElementById("btn-restart").addEventListener("click", function(){
+        answers = {};
+        current = 1;
+        show("start");
+      });
+    </script>
+  </body>
+</html>
