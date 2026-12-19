@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>お役立ち情報（Compass産業保健）</title>
-    <meta name="description" content="Compass産業保健のお役立ち情報まとめ。セルフケア動画、セルフケア通信、コラム、法改正のチェックツール、サービス案内へのリンク集です。" />
+    <meta name="description" content="Compass産業保健のお役立ち情報まとめ。セルフケア動画（衛生講話の資料つき）、セルフケア通信、ラインケア通信、産業保健クイズ、コラム、産業保健体制チェックツールへのリンク集です。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -195,6 +195,12 @@
         .tsushin{flex-direction:column;padding:20px 18px}
       }
 
+      /* ---------- ラインケア通信 ---------- */
+      .tsushin.linecare{
+        background:linear-gradient(150deg,var(--blue-tint),var(--surface) 75%);
+      }
+      .tsushin.linecare .ic{background:var(--blue)}
+
       .empty{
         display:none;text-align:center;color:var(--ink-2);
         padding:36px 16px;font-size:.95rem;
@@ -301,12 +307,13 @@
       <div class="wrap hero-inner">
         <span class="from"><span class="dot"></span>Compass産業保健｜LINE公式アカウント</span>
         <h1>お役立ち情報</h1>
-        <p class="lead">従業員のみなさまのセルフケア動画と「セルフケア通信」、専門家のコラム、人事・労務の実務に役立つチェックツールをまとめました。気になるところから開いてください。資料は順次追加していきます。</p>
+        <p class="lead">従業員のみなさまのセルフケア動画と「セルフケア通信」、管理職向けの「ラインケア通信」、場面で学ぶ産業保健クイズ、専門家のコラム、産業保健体制のチェックツールをまとめました。気になるところから開いてください。資料は順次追加していきます。</p>
         <div class="howto" aria-label="このページの使い方">
           <span><b>観る</b>　セルフケア動画</span>
-          <span><b>届く</b>　セルフケア通信</span>
+          <span><b>届く</b>　セルフケア通信・ラインケア通信</span>
+          <span><b>考える</b>　産業保健クイズ</span>
           <span><b>読む</b>　産業保健コラム</span>
-          <span><b>調べる</b>　法改正の期限・項目チェック</span>
+          <span><b>調べる</b>　産業保健体制チェックツール</span>
         </div>
       </div>
     </header>
@@ -314,20 +321,22 @@
     <nav class="filterbar" aria-label="カテゴリで絞り込み">
       <div class="wrap" role="group" id="filters">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">すべて</button>
-        <button class="chip" type="button" data-filter="video" aria-pressed="false">動画</button>
+        <button class="chip" type="button" data-filter="video" aria-pressed="false">セルフケア動画</button>
         <button class="chip" type="button" data-filter="selfcare" aria-pressed="false">セルフケア通信</button>
+        <button class="chip" type="button" data-filter="linecare" aria-pressed="false">ラインケア通信</button>
+        <button class="chip" type="button" data-filter="quiz" aria-pressed="false">産業保健クイズ</button>
         <button class="chip" type="button" data-filter="column" aria-pressed="false">コラム</button>
-        <button class="chip" type="button" data-filter="tool" aria-pressed="false">チェックツール</button>
+        <button class="chip" type="button" data-filter="tool" aria-pressed="false">体制チェックツール</button>
         <button class="chip" type="button" data-filter="service" aria-pressed="false">サービス・相談</button>
       </div>
     </nav>
 
     <main class="wrap">
 
-      <!-- 動画 -->
+      <!-- セルフケア動画（衛生講話と統合） -->
       <section data-cat="video" aria-labelledby="h-video">
-        <div class="sec-head"><h2 id="h-video">動画で学ぶ</h2><span class="count">1件</span></div>
-        <p class="sec-desc">従業員のみなさま向けの、短いセルフケア動画です。朝礼や社内共有にもどうぞ。</p>
+        <div class="sec-head"><h2 id="h-video">セルフケア動画</h2><span class="count">動画1件・資料3件</span></div>
+        <p class="sec-desc">従業員のみなさま向けの、短いセルフケア動画です。衛生講話で使った資料（PDF）もあわせてまとめました。朝礼や社内共有にもどうぞ。</p>
         <div class="cards">
           <a class="card" href="https://www.youtube.com/@poltrail_compass" target="_blank" rel="noopener">
             <span class="ic rose" aria-hidden="true">
@@ -341,19 +350,58 @@
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
+        <div class="group-head">
+          <h3>衛生講話の資料</h3>
+          <span class="hint">動画とあわせて見返すのにご利用ください</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="https://drive.google.com/file/d/12YVlVp01Wk2V2gS7Ey-MNHQUfCgP6stc/view" target="_blank" rel="noopener">
+            <span class="ic rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L18.5 7v14.5h-12.5z"/><path d="M13.5 2.5v5h5"/><path d="M12 11.5v5M9.8 14.3l2.2 2.2 2.2-2.2"/></svg>
+            </span>
+            <span class="body">
+              <h3>衛生講話2 メンタルヘルスとセルフケア（9月）</h3>
+              <p>衛生講話の資料（PDF）です。ダウンロードして、動画とあわせて見返すのにご利用ください。</p>
+              <span class="meta"><span class="tag">資料</span><span class="tag">PDF</span><span class="tag">9月</span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="card" href="https://drive.google.com/file/d/1cFdpDMHhvEE7f7cJLSStFGZranDKTKp8/view" target="_blank" rel="noopener">
+            <span class="ic rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L18.5 7v14.5h-12.5z"/><path d="M13.5 2.5v5h5"/><path d="M12 11.5v5M9.8 14.3l2.2 2.2 2.2-2.2"/></svg>
+            </span>
+            <span class="body">
+              <h3>衛生講話 肩こり・腰痛（職場の衛生講話／企業配布用）</h3>
+              <p>職場の衛生講話で使う、企業配布用の資料（PDF）です。ダウンロードして、社内での共有にご利用ください。</p>
+              <span class="meta"><span class="tag">資料</span><span class="tag">PDF</span><span class="tag">企業配布用</span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="card" href="https://drive.google.com/file/d/187wiblBrx9pzuUvbk-Rqb0-6p8tE4p2j/view" target="_blank" rel="noopener">
+            <span class="ic rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L18.5 7v14.5h-12.5z"/><path d="M13.5 2.5v5h5"/><path d="M12 11.5v5M9.8 14.3l2.2 2.2 2.2-2.2"/></svg>
+            </span>
+            <span class="body">
+              <h3>衛生講話 感染症と免疫（11月）</h3>
+              <p>衛生講話の資料（PDF）です。ダウンロードしてご利用ください。</p>
+              <span class="meta"><span class="tag">資料</span><span class="tag">PDF</span><span class="tag">11月</span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
       </section>
 
       <!-- セルフケア通信 -->
       <section data-cat="selfcare" aria-labelledby="h-selfcare">
-        <div class="sec-head"><h2 id="h-selfcare">セルフケア通信</h2><span class="count">資料3件</span></div>
-        <p class="sec-desc">衛生講話の動画で使った資料を、動画とあわせて見返せる置き場です。2027年1月からは、月ごとのセットでお届けします。</p>
+        <div class="sec-head"><h2 id="h-selfcare">セルフケア通信</h2><span class="count">月1セット</span></div>
+        <p class="sec-desc">従業員のみなさま向けのセルフケア通信です。2027年1月からは、月ごとのセットでお届けします。</p>
         <div class="tsushin">
           <span class="ic" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h9"/><path d="M15 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 7h4M8 11h4"/></svg>
           </span>
           <div class="body">
-            <h3>衛生講話の資料は、こちらにまとめます</h3>
-            <p>セルフケア動画（衛生講話）でご紹介した資料を、このコーナーに順次掲載していきます。動画を観たあとの見返しや、社内での共有にご利用ください。2027年1月からは、①衛生講話の資料、②AI吉丸・AI中村先生による衛生講話（動画）、③セルフケア通信（4枚／4本）の3つを、月ごとのセットでまとめてお届けします。テーマは、体のケア、介護と仕事の両立、暮らしの健康、外国人従業員とのコミュニケーションなどです。</p>
+            <h3>セルフケア通信は、月ごとのセットでお届けします</h3>
+            <p>2027年1月からは、①衛生講話の資料、②AI吉丸・AI中村先生による衛生講話（動画）、③セルフケア通信（4枚／4本）の3つを、月ごとのセットでまとめてこのコーナーに掲載します。テーマは、体のケア、介護と仕事の両立、暮らしの健康、外国人従業員とのコミュニケーションなどです。</p>
             <div class="topics" aria-label="セルフケア通信のテーマ">
               <span class="tag">体のケア</span>
               <span class="tag">介護と仕事の両立</span>
@@ -397,42 +445,43 @@
           </div>
           <p class="ms-note">第1セットは2027年1月に公開します。公開したら、LINEでもお知らせします。</p>
         </div>
+      </section>
 
-        <div class="group-head">
-          <h3>前段の資料</h3>
-          <span class="hint">月次セットの開始前に公開した資料です</span>
+      <!-- ラインケア通信 -->
+      <section data-cat="linecare" aria-labelledby="h-linecare">
+        <div class="sec-head"><h2 id="h-linecare">ラインケア通信</h2><span class="count">2027年1月掲載開始</span></div>
+        <p class="sec-desc">管理職の方向けの通信です。部下の健康への気づきや、日々の対応のヒントをお届けします。</p>
+        <div class="tsushin linecare">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div class="body">
+            <h3>ラインケア通信は、2027年1月から掲載します</h3>
+            <p>管理職向けのラインケア通信を、2027年1月からこのコーナーに掲載予定です。部下の不調のサインへの気づき、声かけや業務調整の考え方、専門家へつなぐ目安などを扱います。資料が公開され次第、こちらに追加していきます。</p>
+            <div class="topics" aria-label="ラインケア通信のテーマ">
+              <span class="tag">不調のサイン</span>
+              <span class="tag">声かけ・面談</span>
+              <span class="tag">業務の調整</span>
+              <span class="tag">専門家へのつなぎ方</span>
+            </div>
+            <p style="margin-top:12px;font-size:.82rem">掲載を始めたときは、LINEでもお知らせします。</p>
+          </div>
         </div>
+      </section>
+
+      <!-- 産業保健クイズ -->
+      <section data-cat="quiz" aria-labelledby="h-quiz">
+        <div class="sec-head"><h2 id="h-quiz">産業保健クイズ</h2><span class="count">1件</span></div>
+        <p class="sec-desc">場面を選んで答えると、その場で解説が表示されます。間違えた問題だけ解き直すこともできます。</p>
         <div class="cards">
-          <a class="card" href="https://drive.google.com/file/d/12YVlVp01Wk2V2gS7Ey-MNHQUfCgP6stc/view" target="_blank" rel="noopener">
-            <span class="ic rose" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L18.5 7v14.5h-12.5z"/><path d="M13.5 2.5v5h5"/><path d="M12 11.5v5M9.8 14.3l2.2 2.2 2.2-2.2"/></svg>
+          <a class="card feature" href="https://muse.ai/s/konnachang-mian-hadousuru-f994cc29-pq6xgx0xrpx0gxl9/6SiMdQgukRrrz0iD3O0L7K2eBdGKyPLoy2xKk0WWZwg" target="_blank" rel="noopener">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.9 2.2c-.9.4-1.4 1-1.4 2"/><path d="M12 17.2h.01"/></svg>
             </span>
             <span class="body">
-              <h3>衛生講話2 メンタルヘルスとセルフケア（9月）</h3>
-              <p>衛生講話の資料（PDF）です。ダウンロードして、動画とあわせて見返すのにご利用ください。</p>
-              <span class="meta"><span class="tag">資料</span><span class="tag">PDF</span><span class="tag">9月</span></span>
-            </span>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="card" href="https://drive.google.com/file/d/1cFdpDMHhvEE7f7cJLSStFGZranDKTKp8/view" target="_blank" rel="noopener">
-            <span class="ic rose" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L18.5 7v14.5h-12.5z"/><path d="M13.5 2.5v5h5"/><path d="M12 11.5v5M9.8 14.3l2.2 2.2 2.2-2.2"/></svg>
-            </span>
-            <span class="body">
-              <h3>衛生講話 肩こり・腰痛（職場の衛生講話／企業配布用）</h3>
-              <p>職場の衛生講話で使う、企業配布用の資料（PDF）です。ダウンロードして、社内での共有にご利用ください。</p>
-              <span class="meta"><span class="tag">資料</span><span class="tag">PDF</span><span class="tag">企業配布用</span></span>
-            </span>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="card" href="https://drive.google.com/file/d/187wiblBrx9pzuUvbk-Rqb0-6p8tE4p2j/view" target="_blank" rel="noopener">
-            <span class="ic rose" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8L18.5 7v14.5h-12.5z"/><path d="M13.5 2.5v5h5"/><path d="M12 11.5v5M9.8 14.3l2.2 2.2 2.2-2.2"/></svg>
-            </span>
-            <span class="body">
-              <h3>衛生講話 感染症と免疫（11月）</h3>
-              <p>衛生講話の資料（PDF）です。ダウンロードしてご利用ください。</p>
-              <span class="meta"><span class="tag">資料</span><span class="tag">PDF</span><span class="tag">11月</span></span>
+              <h3>こんな場面はどうする？ 産業保健クイズ</h3>
+              <p>中小企業で起こりうる従業員の健康問題の場面をクイズ形式で学べます。経営者・管理職の方向けです。</p>
+              <span class="meta"><span class="tag new">新着</span><span class="tag">クイズ</span><span class="tag">経営者・管理職向け</span></span>
             </span>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
@@ -469,11 +518,22 @@
         </div>
       </section>
 
-      <!-- チェックツール -->
+      <!-- 産業保健体制チェックツール -->
       <section data-cat="tool" aria-labelledby="h-tool">
-        <div class="sec-head"><h2 id="h-tool">チェックツール</h2><span class="count">1件</span></div>
-        <p class="sec-desc">法改正への対応状況を、その場で確認できる簡易チェックです。</p>
+        <div class="sec-head"><h2 id="h-tool">産業保健体制チェックツール</h2><span class="count">2件</span></div>
+        <p class="sec-desc">各種義務化への対応状況や、法改正への対応を、その場で確認できるチェックです。</p>
         <div class="cards">
+          <a class="card feature" href="https://poltrail.jp/library/diagnoses" target="_blank" rel="noopener">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg>
+            </span>
+            <span class="body">
+              <h3>産業保健体制チェックツール（WEB診断）</h3>
+              <p>ストレスチェックやハラスメント対策など、各種義務化への対応ができているかをチェックできます。</p>
+              <span class="meta"><span class="tag new">新着</span><span class="tag">WEB診断</span><span class="tag">公式サイト</span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
           <a class="card feature" href="https://poltrail.github.io/compass-guide/josei-katsuyaku.html" target="_blank" rel="noopener">
             <span class="ic" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg>
