@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>お役立ち情報（Compass産業保健）</title>
-    <meta name="description" content="Compass産業保健のお役立ち情報まとめ。セルフケア動画（衛生講話の資料つき）、セルフケア通信、ラインケア通信、産業保健クイズ、コラム、産業保健体制チェックツールへのリンク集です。" />
+    <meta name="description" content="Compass産業保健のお役立ち情報まとめ。Compass産業保健通信（月ごとのセット）、産業保健クイズ、産業保健コラム、診断・チェックツールへのリンク集です。" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -173,7 +173,7 @@
         .card.feature .ic{color:#0b201b}
       }
 
-      /* ---------- セルフケア通信 ---------- */
+      /* ---------- 産業保健通信 ---------- */
       .tsushin{
         display:flex;gap:20px;align-items:flex-start;
         background:linear-gradient(150deg,var(--rose-tint),var(--surface) 75%);
@@ -195,7 +195,7 @@
         .tsushin{flex-direction:column;padding:20px 18px}
       }
 
-      /* ---------- ラインケア通信 ---------- */
+      /* ---------- ラインケア記事 ---------- */
       .tsushin.linecare{
         background:linear-gradient(150deg,var(--blue-tint),var(--surface) 75%);
       }
@@ -307,13 +307,13 @@
       <div class="wrap hero-inner">
         <span class="from"><span class="dot"></span>Compass産業保健｜LINE公式アカウント</span>
         <h1>お役立ち情報</h1>
-        <p class="lead">従業員のみなさまのセルフケア動画と「セルフケア通信」、管理職向けの「ラインケア通信」、場面で学ぶ産業保健クイズ、専門家のコラム、産業保健体制のチェックツールをまとめました。気になるところから開いてください。資料は順次追加していきます。</p>
+        <p class="lead">Compass産業保健通信（月ごとのセット）、場面で学ぶ産業保健クイズ、専門家による産業保健コラム、診断・チェックツールをまとめました。気になるところから開いてください。資料は順次追加していきます。</p>
         <div class="howto" aria-label="このページの使い方">
-          <span><b>観る</b>　セルフケア動画</span>
-          <span><b>届く</b>　セルフケア通信・ラインケア通信</span>
+          <span><b>読む</b> Compass産業保健通信</span>
+          <span><b>届く</b> 月ごとのセット（2027年1月号）</span>
           <span><b>考える</b>　産業保健クイズ</span>
           <span><b>読む</b>　産業保健コラム</span>
-          <span><b>調べる</b>　産業保健体制チェックツール</span>
+          <span><b>調べる</b> 診断・チェックツール</span>
         </div>
       </div>
     </header>
@@ -321,22 +321,54 @@
     <nav class="filterbar" aria-label="カテゴリで絞り込み">
       <div class="wrap" role="group" id="filters">
         <button class="chip" type="button" data-filter="all" aria-pressed="true">すべて</button>
-        <button class="chip" type="button" data-filter="video" aria-pressed="false">セルフケア動画</button>
-        <button class="chip" type="button" data-filter="selfcare" aria-pressed="false">セルフケア通信</button>
-        <button class="chip" type="button" data-filter="linecare" aria-pressed="false">ラインケア通信</button>
+        <button class="chip" type="button" data-filter="newsletter" aria-pressed="false">Compass産業保健通信</button>
+        
+        
         <button class="chip" type="button" data-filter="quiz" aria-pressed="false">産業保健クイズ</button>
-        <button class="chip" type="button" data-filter="column" aria-pressed="false">コラム</button>
-        <button class="chip" type="button" data-filter="tool" aria-pressed="false">体制チェックツール</button>
+        <button class="chip" type="button" data-filter="column" aria-pressed="false">産業保健コラム</button>
+        <button class="chip" type="button" data-filter="tool" aria-pressed="false">診断・チェックツール</button>
         <button class="chip" type="button" data-filter="service" aria-pressed="false">サービス・相談</button>
       </div>
     </nav>
 
     <main class="wrap">
 
-      <!-- セルフケア動画（衛生講話と統合） -->
-      <section data-cat="video" aria-labelledby="h-video">
-        <div class="sec-head"><h2 id="h-video">セルフケア動画</h2><span class="count">動画1件・資料3件</span></div>
-        <p class="sec-desc">従業員のみなさま向けの、短いセルフケア動画です。衛生講話で使った資料（PDF）もあわせてまとめました。朝礼や社内共有にもどうぞ。</p>
+      <!-- Compass産業保健通信 -->
+      <section data-cat="newsletter" aria-labelledby="h-newsletter">
+        <div class="sec-head"><h2 id="h-newsletter">Compass産業保健通信</h2><span class="count">月1セット・動画1件・資料3件</span></div>
+        <p class="sec-desc">2027年1月からは、Compass産業保健通信として、①衛生講話、②セルフケア記事、③ラインケア記事の3つを、月ごとのセットでまとめてこのコーナーに掲載します。2027年1月号のテーマは、衛生講話＝高血圧・寒暖差対策、セルフケア＝寒暖差対策（実践編）、ラインケア＝コーチングとティーチングの違いです。</p>
+        <div class="group-head">
+          <h3>月ごとのセット</h3>
+          <span class="hint">2027年1月から、毎月1セットずつ追加していきます</span>
+        </div>
+        <div class="month-set">
+          <div class="ms-head">
+            <span class="month">2027年1月号</span>
+            <span class="badge">第1セット</span>
+          </div>
+          <div class="set-slots">
+            <div class="set-slot">
+              <span class="num" aria-hidden="true">1</span>
+              <h4>衛生講話</h4>
+              <p>高血圧・寒暖差対策</p>
+            </div>
+            <div class="set-slot">
+              <span class="num" aria-hidden="true">2</span>
+              <h4>セルフケア記事</h4>
+              <p>寒暖差対策（実践編）</p>
+            </div>
+            <div class="set-slot">
+              <span class="num" aria-hidden="true">3</span>
+              <h4>ラインケア記事</h4>
+              <p>コーチングとティーチングの違い</p>
+            </div>
+          </div>
+          <p class="ms-note">第1セットは2027年1月に公開します。公開したら、LINEでもお知らせします。</p>
+        </div>
+        <div class="group-head">
+          <h3>過去の衛生講話・資料</h3>
+          <span class="hint">動画とあわせて見返すのにご利用ください</span>
+        </div>
         <div class="cards">
           <a class="card" href="https://www.youtube.com/@poltrail_compass" target="_blank" rel="noopener">
             <span class="ic rose" aria-hidden="true">
@@ -349,10 +381,6 @@
             </span>
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
-        </div>
-        <div class="group-head">
-          <h3>衛生講話の資料</h3>
-          <span class="hint">動画とあわせて見返すのにご利用ください</span>
         </div>
         <div class="cards">
           <a class="card" href="https://drive.google.com/file/d/12YVlVp01Wk2V2gS7Ey-MNHQUfCgP6stc/view" target="_blank" rel="noopener">
@@ -389,76 +417,14 @@
             <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
-      </section>
-
-      <!-- セルフケア通信 -->
-      <section data-cat="selfcare" aria-labelledby="h-selfcare">
-        <div class="sec-head"><h2 id="h-selfcare">セルフケア通信</h2><span class="count">月1セット</span></div>
-        <p class="sec-desc">従業員のみなさま向けのセルフケア通信です。2027年1月からは、月ごとのセットでお届けします。</p>
-        <div class="tsushin">
-          <span class="ic" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h9v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h9"/><path d="M15 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2"/><path d="M8 7h4M8 11h4"/></svg>
-          </span>
-          <div class="body">
-            <h3>セルフケア通信は、月ごとのセットでお届けします</h3>
-            <p>2027年1月からは、①衛生講話の資料、②AI吉丸・AI中村先生による衛生講話（動画）、③セルフケア通信（4枚／4本）の3つを、月ごとのセットでまとめてこのコーナーに掲載します。テーマは、体のケア、介護と仕事の両立、暮らしの健康、外国人従業員とのコミュニケーションなどです。</p>
-            <div class="topics" aria-label="セルフケア通信のテーマ">
-              <span class="tag">体のケア</span>
-              <span class="tag">介護と仕事の両立</span>
-              <span class="tag">暮らしの健康</span>
-              <span class="tag">異文化コミュニケーション</span>
-            </div>
-            <div class="cta">
-              <a class="btn-save" href="https://www.youtube.com/@poltrail_compass" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.8 4.5 2.2-4.5 2.2z" fill="currentColor" stroke="none"/></svg>
-                衛生講話の動画を見る
-              </a>
-            </div>
-            <p style="margin-top:12px;font-size:.82rem">資料は順次追加していきます。新しい資料を追加したときは、LINEでもお知らせします。</p>
-          </div>
-        </div>
-        <div class="group-head">
-          <h3>月ごとのセット</h3>
-          <span class="hint">2027年1月から、毎月1セットずつ追加していきます</span>
-        </div>
-        <div class="month-set">
-          <div class="ms-head">
-            <span class="month">2027年1月号</span>
-            <span class="badge">第1セット</span>
-          </div>
-          <div class="set-slots">
-            <div class="set-slot">
-              <span class="num" aria-hidden="true">1</span>
-              <h4>衛生講話の資料</h4>
-              <p>その月のテーマの衛生講話で使う資料を掲載します。</p>
-            </div>
-            <div class="set-slot">
-              <span class="num" aria-hidden="true">2</span>
-              <h4>衛生講話（動画）</h4>
-              <p>AI吉丸・AI中村先生による衛生講話の動画です。</p>
-            </div>
-            <div class="set-slot">
-              <span class="num" aria-hidden="true">3</span>
-              <h4>セルフケア通信</h4>
-              <p>月4回分（4枚／4本）のセルフケア通信をまとめて掲載します。</p>
-            </div>
-          </div>
-          <p class="ms-note">第1セットは2027年1月に公開します。公開したら、LINEでもお知らせします。</p>
-        </div>
-      </section>
-
-      <!-- ラインケア通信 -->
-      <section data-cat="linecare" aria-labelledby="h-linecare">
-        <div class="sec-head"><h2 id="h-linecare">ラインケア通信</h2><span class="count">2027年1月掲載開始</span></div>
-        <p class="sec-desc">管理職の方向けの通信です。部下の健康への気づきや、日々の対応のヒントをお届けします。</p>
         <div class="tsushin linecare">
           <span class="ic" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </span>
           <div class="body">
-            <h3>ラインケア通信は、2027年1月から掲載します</h3>
-            <p>管理職向けのラインケア通信を、2027年1月からこのコーナーに掲載予定です。部下の不調のサインへの気づき、声かけや業務調整の考え方、専門家へつなぐ目安などを扱います。資料が公開され次第、こちらに追加していきます。</p>
-            <div class="topics" aria-label="ラインケア通信のテーマ">
+            <h3>ラインケア記事は、産業保健通信の中で掲載します</h3>
+            <p>管理職向けのラインケア記事は、2027年1月からCompass産業保健通信の月ごとのセットの中で掲載します。部下の不調のサインへの気づき、声かけや業務調整の考え方、専門家へつなぐ目安などを扱います。資料が公開され次第、こちらに追加していきます。</p>
+            <div class="topics" aria-label="ラインケア記事のテーマ">
               <span class="tag">不調のサイン</span>
               <span class="tag">声かけ・面談</span>
               <span class="tag">業務の調整</span>
@@ -468,6 +434,37 @@
           </div>
         </div>
       </section>
+
+      
+
+      
+      <!-- 診断・チェックツール -->
+      <section data-cat="tool" aria-labelledby="h-tool">
+        <div class="sec-head"><h2 id="h-tool">診断・チェックツール</h2><span class="count">3件</span></div>
+        <p class="sec-desc">各種義務化への対応状況や、法改正への対応を、その場で確認できるチェックです。</p>
+        <div class="cards">
+          <a class="card feature" href="https://poltrail.jp/library/diagnoses" target="_blank" rel="noopener">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg>
+            </span>
+            <span class="body">
+              <h3>産業保健体制チェックツール（WEB診断）</h3>
+              <p>ストレスチェックやハラスメント対策など、各種義務化への対応ができているかをチェックできます。</p>
+              <span class="meta"><span class="tag new">新着</span><span class="tag">WEB診断</span><span class="tag">公式サイト</span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="card feature" href="https://poltrail.github.io/compass-guide/josei-katsuyaku.html" target="_blank" rel="noopener">
+            <span class="ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg>
+            </span>
+            <span class="body">
+              <h3>女性活躍推進法　公表期限・集計項目チェック</h3>
+              <p>従業員数（101〜300人／301人以上）と決算月を選ぶと、初回公表期限の目安と、公表が必要な項目数が分かります。必須2項目＋表1・表2の全14項目の集計チェックリスト、CSVダウンロードつき。</p>
+              <span class="meta"><span class="tag new">新着</span><span class="tag">ツール</span><span class="tag">101人以上の企業向け</span></span>
+            </span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a> <a class="card feature" href="https://poltrail.github.io/compass-guide/harassment-check.html" target="_blank" rel="noopener"> <span class="ic" aria-hidden="true"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg> </span> <span class="body"> <h3>ハラスメント対応体制チェックシート</h3> <p>就業規則やガイドラインで、ハラスメントへの備えがどこまで整っているかを28項目で確認できます。管理職や従業員を守るための点検にご活用ください。</p> <span class="meta"><span class="tag new">新着</span><span class="tag">ツール</span></span> </span> <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> </a> </div> </section>
 
       <!-- 産業保健クイズ -->
       <section data-cat="quiz" aria-labelledby="h-quiz">
@@ -490,7 +487,7 @@
 
       <!-- コラム -->
       <section data-cat="column" aria-labelledby="h-column">
-        <div class="sec-head"><h2 id="h-column">コラムを読む</h2><span class="count">2件</span></div>
+        <div class="sec-head"><h2 id="h-column">産業保健コラム</h2><span class="count">2件</span></div>
         <p class="sec-desc">産業保健・健康経営の現場テーマを、経営者と人事担当者向けに分かりやすく解説しています。</p>
         <div class="cards">
           <a class="card" href="https://poltrail.jp/" target="_blank" rel="noopener">
@@ -518,34 +515,7 @@
         </div>
       </section>
 
-      <!-- 産業保健体制チェックツール -->
-      <section data-cat="tool" aria-labelledby="h-tool">
-        <div class="sec-head"><h2 id="h-tool">産業保健体制チェックツール</h2><span class="count">3件</span></div>
-        <p class="sec-desc">各種義務化への対応状況や、法改正への対応を、その場で確認できるチェックです。</p>
-        <div class="cards">
-          <a class="card feature" href="https://poltrail.jp/library/diagnoses" target="_blank" rel="noopener">
-            <span class="ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg>
-            </span>
-            <span class="body">
-              <h3>産業保健体制チェックツール（WEB診断）</h3>
-              <p>ストレスチェックやハラスメント対策など、各種義務化への対応ができているかをチェックできます。</p>
-              <span class="meta"><span class="tag new">新着</span><span class="tag">WEB診断</span><span class="tag">公式サイト</span></span>
-            </span>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="card feature" href="https://poltrail.github.io/compass-guide/josei-katsuyaku.html" target="_blank" rel="noopener">
-            <span class="ic" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m9 13 2 2 4-4.5"/></svg>
-            </span>
-            <span class="body">
-              <h3>女性活躍推進法　公表期限・集計項目チェック</h3>
-              <p>従業員数（101〜300人／301人以上）と決算月を選ぶと、初回公表期限の目安と、公表が必要な項目数が分かります。必須2項目＋表1・表2の全14項目の集計チェックリスト、CSVダウンロードつき。</p>
-              <span class="meta"><span class="tag new">新着</span><span class="tag">ツール</span><span class="tag">101人以上の企業向け</span></span>
-            </span>
-            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a> <a class="card feature" href="https://poltrail.github.io/compass-guide/harassment-check.html" target="_blank" rel="noopener"> <span class="ic" aria-hidden="true"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="m9 12 2 2 4-4.5"/></svg> </span> <span class="body"> <h3>ハラスメント対応体制チェックシート</h3> <p>就業規則やガイドラインで、ハラスメントへの備えがどこまで整っているかを28項目で確認できます。管理職や従業員を守るための点検にご活用ください。</p> <span class="meta"><span class="tag new">新着</span><span class="tag">ツール</span></span> </span> <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> </a> </div> </section> <!-- サービス・相談 -->
-      <section data-cat="service" aria-labelledby="h-service">
+      <!-- サービス・相談 --> <section data-cat="service" aria-labelledby="h-service">
         <div class="sec-head"><h2 id="h-service">サービス・相談</h2><span class="count">3件</span></div>
         <p class="sec-desc">「うちの場合はどうなる？」と思ったら、こちらからご相談ください。</p>
         <div class="cards">
