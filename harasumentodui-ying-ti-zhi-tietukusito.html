@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ハラスメント対応体制チェックシート</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #e9f4fb;
+        --bg-soft: #f4fafd;
+        --card: #ffffff;
+        --ink: #17384d;
+        --ink-soft: #45657a;
+        --line: #c9e0ee;
+        --accent: #1b6ea6;
+        --accent-deep: #0f4f7c;
+        --accent-soft: #d9edf8;
+        --badge-law-bg: #dceefb;
+        --badge-law-ink: #0f4f7c;
+        --badge-rec-bg: #e4f3e6;
+        --badge-rec-ink: #2c6e3a;
+        --ok-bg: #1b6ea6;
+        --ok-ink: #ffffff;
+        --mid-bg: #e8a13a;
+        --mid-ink: #4a2f00;
+        --need-bg: #d95f4b;
+        --need-ink: #ffffff;
+        --opt-bg: #ffffff;
+        --opt-ink: #45657a;
+        --opt-line: #b9d4e6;
+        --note-bg: #fdf6e3;
+        --note-line: #ecd9a0;
+        --note-ink: #5c4a12;
+        --shadow: 0 2px 10px rgba(27, 110, 166, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d2233;
+          --bg-soft: #122c42;
+          --card: #16324a;
+          --ink: #e6f2fa;
+          --ink-soft: #a9c6da;
+          --line: #2b4d68;
+          --accent: #5db1e8;
+          --accent-deep: #9fd2f5;
+          --accent-soft: #1d425f;
+          --badge-law-bg: #1d425f;
+          --badge-law-ink: #bfe1f7;
+          --badge-rec-bg: #1e4630;
+          --badge-rec-ink: #b9e4c4;
+          --ok-bg: #2b83c4;
+          --ok-ink: #ffffff;
+          --mid-bg: #c07f22;
+          --mid-ink: #fff3dd;
+          --need-bg: #c0503c;
+          --need-ink: #ffffff;
+          --opt-bg: #122c42;
+          --opt-ink: #a9c6da;
+          --opt-line: #2b4d68;
+          --note-bg: #3a331a;
+          --note-line: #6b5c26;
+          --note-ink: #f0e3b2;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.75;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, textarea, select { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--accent); }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 56px; }
+
+      /* ---------- Header ---------- */
+      .org-line {
+        font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em;
+        color: var(--accent-deep); margin: 8px 0 10px;
+      }
+      h1 {
+        font-size: clamp(1.55rem, 5.4vw, 2.3rem);
+        font-weight: 900; line-height: 1.35; margin: 0 0 6px;
+      }
+      .subtitle { font-size: clamp(1rem, 3.6vw, 1.2rem); font-weight: 700; color: var(--accent-deep); margin: 0 0 14px; }
+      .meta {
+        display: flex; flex-wrap: wrap; gap: 6px 18px;
+        font-size: 0.88rem; color: var(--ink-soft); margin: 0 0 20px;
+      }
+      .intro p { margin: 0 0 12px; font-size: 0.98rem; }
+      .intro p strong { color: var(--accent-deep); }
+
+      .note {
+        background: var(--note-bg); border: 1px solid var(--note-line); color: var(--note-ink);
+        border-radius: 12px; padding: 14px 16px; font-size: 0.86rem; line-height: 1.7;
+        margin: 18px 0 8px;
+      }
+      .note p { margin: 0 0 8px; }
+      .note p:last-child { margin-bottom: 0; }
+
+      /* ---------- Progress bar ---------- */
+      .progress {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 10px 14px; margin: 18px 0 26px;
+        display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      }
+      .progress .p-label { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
+      .progress .p-track { flex: 1 1 140px; height: 10px; background: var(--accent-soft); border-radius: 999px; overflow: hidden; }
+      .progress .p-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+      .progress .p-count { font-size: 0.9rem; font-weight: 700; color: var(--accent-deep); white-space: nowrap; }
+
+      /* ---------- Sections ---------- */
+      section.chapter {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 20px 18px 8px; margin: 0 0 22px;
+      }
+      .chapter-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
+      .chapter-num {
+        flex: 0 0 auto; font-weight: 900; font-size: 1.05rem; color: #fff;
+        background: var(--accent); border-radius: 8px; padding: 2px 10px; line-height: 1.5;
+      }
+      h2 { font-size: 1.12rem; font-weight: 900; margin: 0; line-height: 1.5; }
+      .item { padding: 14px 0 16px; border-top: 1px dashed var(--line); }
+      .item:first-of-type { border-top: none; }
+      .item-top { display: flex; align-items: flex-start; gap: 8px; }
+      .item-num {
+        flex: 0 0 auto; font-size: 0.8rem; font-weight: 700; color: var(--ink-soft);
+        background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px;
+        min-width: 1.9em; text-align: center; padding: 0 6px; margin-top: 3px;
+      }
+      .badge {
+        flex: 0 0 auto; font-size: 0.72rem; font-weight: 700; border-radius: 999px;
+        padding: 2px 9px; margin-top: 4px; white-space: nowrap;
+      }
+      .badge.law { background: var(--badge-law-bg); color: var(--badge-law-ink); }
+      .badge.rec { background: var(--badge-rec-bg); color: var(--badge-rec-ink); }
+      .item-text { font-size: 0.96rem; margin: 0; flex: 1 1 auto; }
+      .choices { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      .choices .opt {
+        flex: 1 1 0; min-width: 96px;
+        display: flex; align-items: center; justify-content: center;
+        min-height: 44px; padding: 8px 6px; text-align: center;
+        border: 1.5px solid var(--opt-line); border-radius: 10px;
+        background: var(--opt-bg); color: var(--opt-ink);
+        font-size: 0.9rem; font-weight: 700; cursor: pointer;
+        transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .choices .opt:hover { border-color: var(--accent); }
+      .choices .opt:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      .choices .opt.selected.ok { background: var(--ok-bg); border-color: var(--ok-bg); color: var(--ok-ink); }
+      .choices .opt.selected.mid { background: var(--mid-bg); border-color: var(--mid-bg); color: var(--mid-ink); }
+      .choices .opt.selected.need { background: var(--need-bg); border-color: var(--need-bg); color: var(--need-ink); }
+
+      /* ---------- Results ---------- */
+      .results {
+        background: var(--card); border: 2px solid var(--accent); border-radius: 16px;
+        padding: 20px 18px; margin: 0 0 22px;
+      }
+      .results h2 { margin-bottom: 12px; }
+      .counts { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+      .count-box {
+        flex: 1 1 100px; border-radius: 12px; padding: 12px 8px; text-align: center;
+        border: 1.5px solid var(--line); background: var(--bg-soft);
+      }
+      .count-box .c-label { font-size: 0.85rem; font-weight: 700; color: var(--ink-soft); }
+      .count-box .c-num { font-size: 1.7rem; font-weight: 900; line-height: 1.3; }
+      .count-box .c-num small { font-size: 0.9rem; font-weight: 700; }
+      .count-box.ok .c-num { color: var(--accent); }
+      .count-box.mid .c-num { color: #b97a1d; }
+      .count-box.need .c-num { color: #c0503c; }
+      @media (prefers-color-scheme: dark) {
+        .count-box.mid .c-num { color: #e8b45f; }
+        .count-box.need .c-num { color: #ef9a8a; }
+      }
+      .todo h3 { font-size: 0.98rem; font-weight: 900; margin: 16px 0 6px; }
+      .todo ul { margin: 0; padding-left: 1.3em; font-size: 0.92rem; }
+      .todo li { margin-bottom: 6px; }
+      .todo li .t-ch { color: var(--ink-soft); font-size: 0.82rem; font-weight: 700; display: block; }
+      .todo .empty { font-size: 0.92rem; color: var(--ink-soft); margin: 0; }
+      .reset-btn {
+        margin-top: 18px; width: 100%;
+        min-height: 48px; border-radius: 12px; cursor: pointer;
+        border: 1.5px solid var(--accent); background: transparent; color: var(--accent-deep);
+        font-weight: 700; font-size: 0.95rem;
+      }
+      .reset-btn:hover { background: var(--accent-soft); }
+
+      /* ---------- Memo / closing ---------- */
+      .panel {
+        background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        box-shadow: var(--shadow); padding: 20px 18px; margin: 0 0 22px;
+      }
+      .panel h2 { margin-bottom: 12px; }
+      .field { margin-bottom: 16px; }
+      .field:last-child { margin-bottom: 0; }
+      .field label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; }
+      .field input[type="date"], .field textarea {
+        width: 100%; border: 1.5px solid var(--opt-line); border-radius: 10px;
+        background: var(--bg-soft); color: var(--ink); padding: 10px 12px; font-size: 0.95rem;
+      }
+      .field input[type="date"] { max-width: 240px; }
+      .field textarea { min-height: 84px; resize: vertical; line-height: 1.6; }
+      .field input:focus, .field textarea:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+      .memo-note { font-size: 0.82rem; color: var(--ink-soft); margin: 4px 0 0; }
+      .closing p { font-size: 0.94rem; margin: 0 0 12px; }
+      .closing p:last-child { margin-bottom: 0; }
+      .refs { font-size: 0.9rem; margin: 0; padding-left: 1.3em; }
+      .refs li { margin-bottom: 4px; }
+      .checked-date { font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px; }
+
+      footer.company {
+        border-top: 2px solid var(--line); padding-top: 18px; margin-top: 6px;
+        font-size: 0.92rem;
+      }
+      footer.company .co-name { font-weight: 900; font-size: 1rem; margin: 0 0 8px; }
+      footer.company p { margin: 0 0 6px; }
+      footer.company a { font-weight: 700; word-break: break-all; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="org-line">株式会社ポルトレイル｜お役立ち情報</p>
+      <h1>ハラスメント対応体制チェックシート</h1>
+      <p class="subtitle">管理職と従業員を守るための、会社の備え</p>
+      <p class="meta">
+        <span>就業規則・社内規程・相談体制・発生時の対応を確認する自主点検資料</span>
+        <span>対象：中小企業の経営者・人事担当者・社会保険労務士</span>
+        <span>2026年12月版</span>
+      </p>
+
+      <div class="intro">
+        <p>忘年会の場でのセクハラ発言を止めなかった社員への処分が、裁判で無効と判断された事案がありました。会社が従業員に求める行動を、就業規則やガイドラインで事前に示していなかったことが、判断の分かれ目の一つになりました。</p>
+        <p><strong>「起きてから」ではなく「起きる前」に。</strong>自社の就業規則・社内規程・ガイドラインと、実際の運用状況に、次の項目が入っているか点検してみてください。</p>
+      </div>
+
+      <div class="note">
+        <p>※本チェックシートは、法令に基づくハラスメント防止措置と、実務上望ましい取組を含む自主点検資料です。すべての項目が法令上の義務に該当するものではなく、点検結果のみで法令への適合性を判断するものではありません。各項目の区分（法令関連／推奨）は目安です。</p>
+        <p>※各項目は「整備済み／一部対応／要確認」の3段階で確認します。点数化や法令適合性の判定は行いません。</p>
+      </div>
+
+      <div class="progress" aria-hidden="true">
+        <span class="p-label">回答状況</span>
+        <span class="p-track"><span class="p-fill" id="pFill" style="display:block"></span></span>
+        <span class="p-count" id="pCount">0 / 28 項目</span>
+      </div>
+
+      <div id="checkForm"><!-- sections injected by script --></div>
+
+      <section class="results" aria-live="polite">
+        <h2>点検結果</h2>
+        <div class="counts">
+          <div class="count-box ok"><div class="c-label">整備済み</div><div class="c-num"><span id="cntOk">0</span><small> 件</small></div></div>
+          <div class="count-box mid"><div class="c-label">一部対応</div><div class="c-num"><span id="cntMid">0</span><small> 件</small></div></div>
+          <div class="count-box need"><div class="c-label">要確認</div><div class="c-num"><span id="cntNeed">0</span><small> 件</small></div></div>
+        </div>
+        <div class="todo">
+          <h3>要確認の項目</h3>
+          <p class="empty" id="needEmpty">まだありません。各項目で「要確認」を選ぶと、ここに表示されます。</p>
+          <ul id="needList"></ul>
+          <h3>一部対応の項目</h3>
+          <p class="empty" id="midEmpty">まだありません。各項目で「一部対応」を選ぶと、ここに表示されます。</p>
+          <ul id="midList"></ul>
+        </div>
+        <button type="button" class="reset-btn" id="resetBtn">チェックをすべてリセットする</button>
+      </section>
+
+      <section class="panel">
+        <h2>点検後の整理</h2>
+        <div class="field">
+          <label for="checkDate">点検日</label>
+          <input type="date" id="checkDate" />
+        </div>
+        <div class="field">
+          <label for="memoPriority">優先して整備する項目</label>
+          <textarea id="memoPriority" placeholder="例：相談窓口の代替ルートを決める"></textarea>
+        </div>
+        <div class="field">
+          <label for="memoNext">今後の対応・専門家への確認事項</label>
+          <textarea id="memoNext" placeholder="例：就業規則の変更手続きを社労士に確認する"></textarea>
+          <p class="memo-note">この欄への入力は保存・送信されません。必要な内容は、ご自身で控えてください。</p>
+        </div>
+      </section>
+
+      <section class="panel closing">
+        <p>チェックが付かなかった項目（要確認・一部対応）は、整備の優先順位を考える材料になります。特に「2. 立場に応じた役割と行動の明確化」は、従業員を守るためだけでなく、管理職が現場で迷わず動けるようにするためにも大切です。このチェックシートの目的は、処分できる規程を作ることではなく、従業員や管理職が適切に行動できる体制を整えることです。</p>
+        <p>常時10人以上の労働者を使用する事業場では、就業規則の作成・変更に際し、過半数労働組合または過半数代表者からの意見聴取、労働基準監督署への届出、従業員への周知など、法令に基づく手続きが必要です。労働条件の不利益変更については、労働契約法に基づく要件にも注意が必要です。なお、10人未満の事業場であっても、ハラスメント防止措置を講じる必要があります。具体的な規程の整備や変更については、社会保険労務士などの専門家に相談しながら進めることをおすすめします。</p>
+      </section>
+
+      <section class="panel">
+        <h2>参考資料</h2>
+        <ul class="refs">
+          <li>厚生労働省「職場におけるハラスメントの防止のために」</li>
+          <li>厚生労働省「カスタマーハラスメント防止指針」</li>
+          <li>厚生労働省「求職者等に対するセクシュアルハラスメント防止指針」</li>
+          <li>労働基準法／労働契約法（e-Gov法令検索）</li>
+        </ul>
+        <p class="checked-date">法令・制度の確認時点：2026年12月20日</p>
+      </section>
+
+      <footer class="company">
+        <p class="co-name">株式会社ポルトレイル</p>
+        <p>ハラスメント相談窓口のご案内：<a href="https://poltrail.jp/harassment" target="_blank" rel="noopener">https://poltrail.jp/harassment</a></p>
+        <p>ホームページ：<a href="https://poltrail.jp/" target="_blank" rel="noopener">https://poltrail.jp/</a></p>
+      </footer>
+    </div>
+
+    <script>
+      var CHAPTERS = [
+        {
+          num: "1", title: "方針と定義", items: [
+            { kind: "law", text: "ハラスメントを許さないという会社の方針が明文化され、従業員に周知されている" },
+            { kind: "law", text: "パワーハラスメント、セクシュアルハラスメント、妊娠・出産等に関するハラスメント、育児・介護休業等に関するハラスメント、カスタマーハラスメント、求職者等に対するセクシュアルハラスメントについて、防止方針と対象となる言動が明確になっている" },
+            { kind: "law", text: "勤務時間外の宴席など、実質的に職務の延長となる場も対象になることが書かれている" }
+          ]
+        },
+        {
+          num: "2", title: "立場に応じた役割と行動の明確化", items: [
+            { kind: "rec", text: "管理職に期待される行動（安全を確保したうえで、可能な範囲での制止、人事・相談窓口への報告）が書かれている" },
+            { kind: "rec", text: "一般の従業員に推奨する行動（安全を優先し、無理のない範囲で声をかける、話題を変える、後から相談先を伝えるなど）が書かれている" },
+            { kind: "law", text: "経営者・人事担当者が担う対応（事実確認の進め方、判断、再発防止）が書かれている" },
+            { kind: "rec", text: "「誰に、どの場面で、何を求めるか」が、立場ごとに区別して書かれている" }
+          ]
+        },
+        {
+          num: "3", title: "相談体制", items: [
+            { kind: "law", text: "相談窓口が設置され、連絡先が従業員に周知されている" },
+            { kind: "law", text: "ハラスメントに当たるか判断に迷う段階でも相談してよいことが書かれている" },
+            { kind: "rec", text: "経営者、直属の上司、相談窓口担当者などが相談の対象となった場合にも、別の相談先や対応ルートを利用できるようになっている" },
+            { kind: "rec", text: "社内に相談しにくい場合の外部相談窓口が用意されている（または検討されている）" },
+            { kind: "law", text: "相談したこと、事実確認に協力したことを理由とする不利益な取扱いを禁止することが書かれている（求職者等が相談したことを理由とする、採用選考上の不利益な取扱いも含む）" },
+            { kind: "law", text: "相談者と関係者のプライバシーを保護することに加え、情報の共有範囲や記録の管理方法が決まっている" }
+          ]
+        },
+        {
+          num: "4", title: "発生時の対応手順", items: [
+            { kind: "law", text: "相談を受けた後の流れ（受付→迅速かつ正確な事実確認→判断→措置→再発防止）が決まっている" },
+            { kind: "law", text: "事実確認では、双方の説明を確認し、必要に応じて第三者にも確認することが書かれている" },
+            { kind: "law", text: "被害の継続・拡大を防ぐための安全確保と、被害を受けた側への配慮（意向の確認、就業環境の回復、必要な支援）が書かれている" },
+            { kind: "law", text: "事実確認の結果に応じた、行為者への適切な措置が書かれている" },
+            { kind: "law", text: "ハラスメントの事実が確認できなかった場合も含め、再発防止に取り組むことが書かれている" },
+            { kind: "rec", text: "管理職が独断で調査や事実認定をしないことが書かれている" },
+            { kind: "rec", text: "事実確認の記録の取り方（誰が、いつ、何を確認したか）が決まっている" }
+          ]
+        },
+        {
+          num: "5", title: "懲戒と再発防止", items: [
+            { kind: "law", text: "ハラスメント行為者に対する厳正な対処方針と対処内容が定められ、従業員に周知されている" },
+            { kind: "law", text: "就業規則の懲戒規定と、ガイドラインの内容が食い違っていない" },
+            { kind: "law", text: "処分を検討する際は、正確な事実確認を行い、就業規則等の根拠、本人の説明、行為の内容や程度、処分の相当性を確認することになっている" }
+          ]
+        },
+        {
+          num: "6", title: "周知と見直し", items: [
+            { kind: "law", text: "就業規則・ガイドラインが従業員に周知されている（入社時、定期、宴会シーズン前など）" },
+            { kind: "rec", text: "管理職向けに、期待される行動を伝える機会（研修、朝礼での共有など）がある" },
+            { kind: "rec", text: "法改正や運用の実態に合わせて、定期的に内容を見直している" },
+            { kind: "law", text: "カスタマーハラスメントから従業員を守るための対応方針、対応手順及び必要な抑止措置が整備されている" },
+            { kind: "law", text: "求職者等との面談や連絡に関するルールが定められ、相談先と併せて求職者等に周知されている" }
+          ]
+        }
+      ];
+
+      var OPTIONS = [
+        { value: "ok", label: "整備済み", cls: "ok" },
+        { value: "mid", label: "一部対応", cls: "mid" },
+        { value: "need", label: "要確認", cls: "need" }
+      ];
+
+      var form = document.getElementById("checkForm");
+      var flat = []; // {id, chapterLabel, text}
+      var n = 0;
+
+      CHAPTERS.forEach(function (ch) {
+        var sec = document.createElement("section");
+        sec.className = "chapter";
+        var head = document.createElement("div");
+        head.className = "chapter-head";
+        var numSpan = document.createElement("span");
+        numSpan.className = "chapter-num";
+        numSpan.textContent = ch.num;
+        var h2 = document.createElement("h2");
+        h2.textContent = ch.title;
+        head.appendChild(numSpan);
+        head.appendChild(h2);
+        sec.appendChild(head);
+
+        ch.items.forEach(function (item) {
+          n += 1;
+          var id = "q" + n;
+          flat.push({ id: id, chapterLabel: ch.num + ". " + ch.title, text: item.text });
+
+          var div = document.createElement("div");
+          div.className = "item";
+
+          var top = document.createElement("div");
+          top.className = "item-top";
+          var numEl = document.createElement("span");
+          numEl.className = "item-num";
+          numEl.textContent = n;
+          var badge = document.createElement("span");
+          badge.className = "badge " + (item.kind === "law" ? "law" : "rec");
+          badge.textContent = item.kind === "law" ? "法令関連" : "推奨";
+          var p = document.createElement("p");
+          p.className = "item-text";
+          p.textContent = item.text;
+          top.appendChild(numEl);
+          top.appendChild(badge);
+          top.appendChild(p);
+          div.appendChild(top);
+
+          var choices = document.createElement("div");
+          choices.className = "choices";
+          choices.setAttribute("role", "radiogroup");
+          choices.setAttribute("aria-label", item.text);
+          OPTIONS.forEach(function (opt) {
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "opt " + opt.cls;
+            btn.textContent = opt.label;
+            btn.setAttribute("role", "radio");
+            btn.setAttribute("aria-checked", "false");
+            btn.setAttribute("data-qid", id);
+            btn.setAttribute("data-value", opt.value);
+            choices.appendChild(btn);
+          });
+          div.appendChild(choices);
+          sec.appendChild(div);
+        });
+
+        form.appendChild(sec);
+      });
+
+      var total = flat.length;
+      document.getElementById("pCount").textContent = "0 / " + total + " 項目";
+      var answers = {}; // qid -> "ok" | "mid" | "need"
+
+      function update() {
+        var ok = 0, mid = 0, need = 0, answered = 0;
+        var needItems = [], midItems = [];
+        flat.forEach(function (f) {
+          var v = answers[f.id];
+          if (!v) return;
+          answered += 1;
+          if (v === "ok") ok += 1;
+          else if (v === "mid") { mid += 1; midItems.push(f); }
+          else if (v === "need") { need += 1; needItems.push(f); }
+        });
+        document.getElementById("cntOk").textContent = ok;
+        document.getElementById("cntMid").textContent = mid;
+        document.getElementById("cntNeed").textContent = need;
+        document.getElementById("pCount").textContent = answered + " / " + total + " 項目";
+        document.getElementById("pFill").style.width = (total ? (answered / total) * 100 : 0) + "%";
+
+        function fillList(listEl, emptyEl, items) {
+          listEl.innerHTML = "";
+          items.forEach(function (f) {
+            var li = document.createElement("li");
+            var ch = document.createElement("span");
+            ch.className = "t-ch";
+            ch.textContent = f.chapterLabel;
+            li.appendChild(ch);
+            li.appendChild(document.createTextNode(f.text));
+            listEl.appendChild(li);
+          });
+          emptyEl.style.display = items.length ? "none" : "";
+          listEl.style.display = items.length ? "" : "none";
+        }
+        fillList(document.getElementById("needList"), document.getElementById("needEmpty"), needItems);
+        fillList(document.getElementById("midList"), document.getElementById("midEmpty"), midItems);
+      }
+
+      form.addEventListener("click", function (e) {
+        var btn = e.target;
+        while (btn && btn !== form && !(btn.getAttribute && btn.getAttribute("data-qid"))) btn = btn.parentNode;
+        if (!btn || btn === form) return;
+        var qid = btn.getAttribute("data-qid");
+        answers[qid] = btn.getAttribute("data-value");
+        var group = btn.parentNode.querySelectorAll(".opt");
+        for (var i = 0; i < group.length; i++) {
+          var on = group[i] === btn;
+          group[i].classList.toggle("selected", on);
+          group[i].setAttribute("aria-checked", on ? "true" : "false");
+        }
+        update();
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", function () {
+        answers = {};
+        var all = form.querySelectorAll(".opt");
+        for (var i = 0; i < all.length; i++) {
+          all[i].classList.remove("selected");
+          all[i].setAttribute("aria-checked", "false");
+        }
+        document.getElementById("checkDate").value = "";
+        document.getElementById("memoPriority").value = "";
+        document.getElementById("memoNext").value = "";
+        update();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      update();
+    </script>
+  </body>
+</html>
